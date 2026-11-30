@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Place — إدارة العملاء المحتملين (v5)</title>
+<style>
+:root{--primary:#0a3d62;--accent:#1e6fa8;--bg:#f0f6fc;--card:#fff;--text:#1a2a3a;--muted:#4a6a8a;--border:#d0e2f2;--success:#16a34a;--warning:#e6a817;--danger:#dc2626}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+.login-screen{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
+.login-box{background:#fff;padding:40px;border-radius:16px;box-shadow:0 10px 40px rgba(10,61,98,.15);text-align:center;max-width:400px;width:100%}
+.logo-lg{width:70px;height:70px;background:linear-gradient(135deg,#0a3d62,#1e6fa8);border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:28px;margin:0 auto 20px}
+.login-box h1{color:var(--primary);font-size:22px;margin-bottom:6px}
+.login-box p{color:var(--muted);font-size:14px;margin-bottom:20px}
+.login-box input{width:100%;padding:12px 16px;border:2px solid var(--border);border-radius:10px;font-size:15px;margin-bottom:12px;font-family:inherit}
+.login-box input:focus{outline:none;border-color:var(--accent)}
+.login-box button{width:100%;padding:12px;background:var(--primary);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+.login-box button:hover{background:var(--accent)}
+.hint{font-size:11px;color:#94a3b8;margin-top:16px}
+.app{max-width:1400px;margin:0 auto;padding:20px}
+header{display:flex;align-items:center;justify-content:space-between;background:#fff;padding:16px 24px;border-radius:14px;box-shadow:0 2px 12px rgba(10,61,98,.06);margin-bottom:16px;border:1px solid var(--border);flex-wrap:wrap;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo-sm{width:44px;height:44px;background:linear-gradient(135deg,#0a3d62,#1e6fa8);border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:20px}
+.brand strong{display:block;color:var(--primary);font-size:17px}
+.brand small{color:var(--muted);font-size:12px}
+.user-info{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.btn-outline{background:#fff;border:1.5px solid var(--border);color:var(--primary);padding:8px 16px;border-radius:8px;font-size:13px;cursor:pointer;font-weight:600;font-family:inherit}
+.btn-outline:hover{background:var(--bg)}
+.btn-primary{background:var(--primary);color:#fff;border:none;padding:9px 18px;border-radius:8px;font-size:13px;cursor:pointer;font-weight:600;font-family:inherit}
+.btn-primary:hover{background:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:#fff;padding:16px;border-radius:12px;border:1px solid var(--border);text-align:center}
+.stat .num{font-size:26px;font-weight:800;color:var(--primary)}
+.stat .lbl{font-size:12px;color:var(--muted);margin-top:2px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tab{padding:10px 18px;background:#fff;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:8px}
+.tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.tab span{background:rgba(0,0,0,.1);padding:1px 8px;border-radius:10px;font-size:11px}
+.tab.active span{background:rgba(255,255,255,.25)}
+.toolbar{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;background:#fff;padding:12px;border-radius:12px;border:1px solid var(--border)}
+.toolbar input,.toolbar select{flex:1;min-width:140px;padding:9px 14px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;background:#fff}
+.toolbar input:focus,.toolbar select:focus{outline:none;border-color:var(--accent)}
+.table-wrap{background:#fff;border-radius:12px;border:1px solid var(--border);overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead{background:var(--primary);color:#fff}
+thead th{padding:12px 10px;text-align:right;font-weight:600;font-size:12.5px;white-space:nowrap}
+tbody td{padding:10px;border-bottom:1px solid #eef4fa;vertical-align:top}
+tbody tr:hover{background:#f7fbfe}
+tbody tr:last-child td{border-bottom:none}
+.name-cell{font-weight:700;color:var(--primary)}
+.cat-badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:600;white-space:nowrap}
+.cat-distributor{background:#fef3c7;color:#92400e}
+.cat-production{background:#dbeafe;color:#1e40af}
+.cat-ai-data{background:#e0e7ff;color:#4338ca}
+.cat-localization{background:#dcfce7;color:#166534}
+.cat-platform{background:#fce7f3;color:#9f1239}
+.cat-youtube{background:#ede9fe;color:#5b21b6}
+.cat-competitor{background:#fee2e2;color:#991b1b}
+.prio-A{background:#fee2e2;color:#991b1b;font-weight:800}
+.prio-B{background:#fef3c7;color:#92400e}
+.prio-C{background:#e5e7eb;color:#374151}
+.status-badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:700}
+.status-not_contacted{background:#fef3c7;color:#92400e}
+.status-contacted{background:#d1fae5;color:#065f46}
+.status-excluded{background:#f3f4f6;color:#6b7280}
+.email-txt{font-family:'Courier New',monospace;font-size:11.5px;direction:ltr;display:inline-block;color:var(--accent);word-break:break-all}
+.actions{display:flex;gap:5px;flex-wrap:wrap}
+.act-btn{padding:5px 9px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;border:none;font-family:inherit;white-space:nowrap}
+.act-edit{background:#dbeafe;color:#1e40af}
+.act-toggle{background:#d1fae5;color:#065f46}
+.act-del{background:#fee2e2;color:#991b1b}
+.act-btn:hover{opacity:.8}
+.empty{text-align:center;padding:40px;color:var(--muted);font-size:14px}
+.modal{display:none;position:fixed;inset:0;background:rgba(10,61,98,.6);z-index:100;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+.modal.open{display:flex}
+.modal-content{background:#fff;border-radius:16px;padding:28px;max-width:650px;width:100%;max-height:90vh;overflow-y:auto;position:relative}
+.modal-content h2{color:var(--primary);font-size:19px;margin-bottom:18px;border-bottom:2px solid var(--border);padding-bottom:12px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-grid .full{grid-column:1/-1}
+.form-grid label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}
+.form-grid input,.form-grid select,.form-grid textarea{width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;background:#fff}
+.form-grid textarea{resize:vertical;min-height:60px}
+.form-grid input:focus,.form-grid select:focus,.form-grid textarea:focus{outline:none;border-color:var(--accent)}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}
+@media(max-width:768px){
+  .app{padding:10px}
+  .form-grid{grid-template-columns:1fr}
+  .table-wrap{overflow-x:auto}
+  table{min-width:900px}
+  .toolbar{flex-direction:column}
+  .toolbar input,.toolbar select,.toolbar button{width:100%}
+}
+</style>
+</head>
+<body>
+
+<div id="loginScreen" class="login-screen">
+  <div class="login-box">
+    <div class="logo-lg">OP</div>
+    <h1>One Place CRM</h1>
+    <p>إدارة العملاء المحتملين — فريق التواصل</p>
+    <input type="password" id="passwordInput" placeholder="كلمة المرور" onkeydown="if(event.key==='Enter')handleLogin()">
+    <button onclick="handleLogin()">دخول</button>
+    <p class="hint">كلمة المرور الافتراضية: oneplace2026</p>
+  </div>
+</div>
+
+<div id="app" class="app" style="display:none">
+  <header>
+    <div class="brand">
+      <div class="logo-sm">OP</div>
+      <div>
+        <strong>One Place CRM</strong>
+        <small>إدارة العملاء المحتملين (v5)</small>
+      </div>
+    </div>
+    <div class="user-info">
+      <select id="userSelect" style="padding:6px 10px;border:1.5px solid var(--border);border-radius:8px;font-family:inherit;font-size:12px" onchange="saveUser()">
+        <option>فريق التواصل</option>
+        <option>عضو 1</option>
+        <option>عضو 2</option>
+        <option>عضو 3</option>
+      </select>
+      <button onclick="logout()" class="btn-outline">خروج</button>
+    </div>
+  </header>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="tabs">
+    <button class="tab active" data-status="all" onclick="setTab('all')">الكل <span id="cnt-all">0</span></button>
+    <button class="tab" data-status="not_contacted" onclick="setTab('not_contacted')">لم يتم التواصل <span id="cnt-not">0</span></button>
+    <button class="tab" data-status="contacted" onclick="setTab('contacted')">تم التواصل <span id="cnt-yes">0</span></button>
+    <button class="tab" data-status="excluded" onclick="setTab('excluded')">مستبعد <span id="cnt-exc">0</span></button>
+  </div>
+
+  <div class="toolbar">
+    <input type="search" id="searchBox" placeholder="🔍 بحث..." oninput="render()">
+    <select id="catFilter" onchange="render()">
+      <option value="">كل الفئات</option>
+      <option value="distributor">موزع دولي</option>
+      <option value="production">شركة إنتاج</option>
+      <option value="ai-data">بيانات AI</option>
+      <option value="localization">توطين ودبلجة</option>
+      <option value="youtube">قناة يوتيوب</option>
+      <option value="platform">منصة/مورد</option>
+      <option value="competitor">منافس</option>
+    </select>
+    <select id="prioFilter" onchange="render()">
+      <option value="">كل الأولويات</option>
+      <option value="A">A — عالية</option>
+      <option value="B">B — متوسطة</option>
+      <option value="C">C — منخفضة</option>
+    </select>
+    <button class="btn-primary" onclick="openAddModal()">➕ إضافة</button>
+    <button class="btn-outline" onclick="exportCSV()">⬇ CSV</button>
+  </div>
+
+  <div class="table-wrap" id="tableContainer"></div>
+
+  <div id="modal" class="modal" onclick="if(event.target===this)closeModal()">
+    <div class="modal-content">
+      <h2 id="modalTitle">إضافة شركة</h2>
+      <form id="companyForm" onsubmit="handleSubmit(event)">
+        <input type="hidden" id="f-id">
+        <div class="form-grid">
+          <div><label>اسم الشركة *</label><input type="text" id="f-name" required></div>
+          <div><label>الفئة</label>
+            <select id="f-category">
+              <option value="distributor">موزع دولي</option>
+              <option value="production" selected>شركة إنتاج</option>
+              <option value="ai-data">بيانات AI</option>
+              <option value="localization">توطين ودبلجة</option>
+              <option value="youtube">قناة يوتيوب</option>
+              <option value="platform">منصة/مورد</option>
+              <option value="competitor">منافس</option>
+            </select>
+          </div>
+          <div><label>الدولة</label><input type="text" id="f-country"></div>
+          <div><label>الأولوية</label>
+            <select id="f-priority">
+              <option value="A">A — عالية</option>
+              <option value="B" selected>B — متوسطة</option>
+              <option value="C">C — منخفضة</option>
+            </select>
+          </div>
+          <div><label>الموقع</label><input type="url" id="f-website"></div>
+          <div><label>البريد</label><input type="email" id="f-email"></div>
+          <div><label>الهاتف</label><input type="text" id="f-phone"></div>
+          <div><label>LinkedIn</label><input type="url" id="f-linkedin"></div>
+          <div class="full"><label>العنوان</label><input type="text" id="f-address"></div>
+          <div class="full"><label>جهة الاتصال</label><input type="text" id="f-contact_name"></div>
+          <div class="full"><label>الأعمال/المحتوى</label><input type="text" id="f-works"></div>
+          <div class="full"><label>ملاحظات</label><textarea id="f-notes"></textarea></div>
+          <div><label>الحالة</label>
+            <select id="f-status">
+              <option value="not_contacted">لم يتم التواصل</option>
+              <option value="contacted">تم التواصل</option>
+              <option value="excluded">مستبعد</option>
+            </select>
+          </div>
+          <div><label>المسؤول</label>
+            <select id="f-assigned_to">
+              <option value="">— غير محدد —</option>
+              <option>فريق التواصل</option>
+              <option>عضو 1</option>
+              <option>عضو 2</option>
+              <option>عضو 3</option>
+            </select>
+          </div>
+          <div><label>تاريخ التواصل</label><input type="date" id="f-contact_date"></div>
+          <div class="full"><label>ملاحظات التواصل</label><textarea id="f-contact_notes"></textarea></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" onclick="closeModal()">إلغاء</button>
+          <button type="submit" class="btn-primary">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+const CAT_LABELS = {distributor:'موزع دولي', production:'شركة إنتاج', 'ai-data':'بيانات AI', localization:'توطين ودبلجة', youtube:'قناة يوتيوب', platform:'منصة/مورد', competitor:'منافس'};
+const STATUS_LABELS = {not_contacted:'لم يتم التواصل', contacted:'تم التواصل', excluded:'مستبعد'};
+
+// ==== helper لتقليل حجم البيانات ====
+const Y = (id,name,country,email,priority,subs,reason,notes='') => ({id,name,category:'youtube',country,website:'',email,phone:'',linkedin:'',address:'',contact_name:'',works:subs+' مشترك — '+reason,priority,notes,status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''});
+const L = (id,name,country,email,phone,priority,notes='',contact='') => ({id,name,category:'localization',country,website:'',email,phone,linkedin:'',address:'',contact_name:contact,works:'',priority,notes,status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''});
+const C = (id,name,country,notes,priority='C') => ({id,name,category:'competitor',country,website:'',email:'',phone:'',linkedin:'',address:'',contact_name:'',works:'',priority,notes,status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''});
+
+const SEED = [
+  // ==================== DISTRIBUTORS (v4 مختصرة) ====================
+  {id:'ogm-universe',name:'OGM UNIVERSE',category:'distributor',country:'تركيا',website:'https://www.ogmuniverse.com',email:'ekinkoyuncu@ogmuniverse.com',phone:'+90 549 772 19 38',linkedin:'',address:'Istanbul',contact_name:'Ekin Koyuncu Karaman',works:'Taşacak Bu Deniz',priority:'A',notes:'مديرة التوزيع العالمي',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'blue-ant',name:'Blue Ant International',category:'distributor',country:'كندا',website:'https://www.blueantmedia.com',email:'International@blueantmedia.com',phone:'+1 416-646-4434',linkedin:'',address:'Toronto',contact_name:'Mark Bishop (CMO)',works:'Fear Thy Neighbor',priority:'B',notes:'mark.bishop@blueantmedia.com',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'cineflix-rights',name:'Cineflix Rights',category:'distributor',country:'كندا/UK',website:'https://www.cineflixrights.com',email:'sales@cineflixrights.com',phone:'+44 20 3179 5050',linkedin:'',address:'London',contact_name:'Tim Mutimer (CEO)',works:'Fear Thy Neighbor, Ainsley',priority:'A',notes:'صيغة: {first initial}@cineflixrights.com',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'fremantle',name:'Fremantle',category:'distributor',country:'UK',website:'https://fremantle.com',email:'nick.pawsey@fremantle.com',phone:'+44 20 7691 6000',linkedin:'',address:'',contact_name:'Nick Pawsey',works:'Fear Thy Neighbor',priority:'B',notes:'دبي: +971 4 364 3182',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'mediaset',name:'Mediterráneo Mediaset España',category:'distributor',country:'إسبانيا',website:'https://sales.mediaset.es',email:'info@mediaset.es',phone:'',linkedin:'',address:'',contact_name:'',works:'Punto Nemo',priority:'A',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'inter-medya',name:'Inter Medya',category:'distributor',country:'تركيا',website:'https://www.intermedya.tv',email:'info@intermedya.tv',phone:'+90 212 231 0102',linkedin:'',address:'Istanbul',contact_name:'Can Okan (CEO)',works:'VITORIA / Gülperi',priority:'A',notes:'can.okan@intermedya.tv, beatriz.ce@intermedya.tv',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'global-agency',name:'Global Agency',category:'distributor',country:'تركيا',website:'https://www.theglobalagency.tv',email:'info@theglobalagency.tv',phone:'+90 212 241 2693',linkedin:'',address:'',contact_name:'Pamir Guroglu (COO)',works:'VITORIA / Gülperi',priority:'B',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'spi',name:'SP International (SPi)',category:'distributor',country:'البرتغال',website:'https://sp-i.pt',email:'geral@sptelevisao.pt',phone:'+351 21 426 14 64',linkedin:'',address:'',contact_name:'',works:'VITORIA PT',priority:'B',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'sony-tv',name:'Sony Pictures Television',category:'distributor',country:'USA',website:'https://www.sonypictures.com/tv',email:'',phone:'',linkedin:'',address:'',contact_name:'',works:'Esports World Cup',priority:'B',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'banijay',name:'Banijay',category:'distributor',country:'فرنسا',website:'https://www.banijay.com',email:'c.cohen@group.banijay.com',phone:'+33 1 44 95 23 34',linkedin:'',address:'',contact_name:'Caroline Cohen',works:'Esports World Cup Live',priority:'B',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'endeavor',name:'Endeavor / TKO',category:'distributor',country:'USA',website:'https://www.endeavorco.com',email:'',phone:'',linkedin:'',address:'',contact_name:'',works:'Esports World Cup',priority:'C',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'eccho',name:'Eccho Rights',category:'distributor',country:'السويد/تركيا',website:'https://www.ecchorights.com',email:'info@ecchorights.com',phone:'+46 08 55 60 93 80',linkedin:'',address:'Stockholm',contact_name:'Handan Özkubat',works:'Güneşin Kızları',priority:'A',notes:'handan@ecchorights.com',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'indican',name:'Indican Pictures',category:'distributor',country:'USA',website:'https://www.indicanpictures.com',email:'',phone:'',linkedin:'',address:'',contact_name:'',works:'The Fuzz',priority:'B',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'huace-group',name:'Huace Group',category:'distributor',country:'الصين',website:'https://www.huacemedia.com',email:'zhuliangjie@huacemedia.com',phone:'',linkedin:'',address:'',contact_name:'Zhu Liangjie',works:'Go Go Squid',priority:'B',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'seaovers',name:'SeaOvers',category:'distributor',country:'—',website:'https://seaovers.com',email:'',phone:'',linkedin:'',address:'',contact_name:'',works:'Motorvision',priority:'C',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'20th-century',name:'20th Century Studios',category:'distributor',country:'USA',website:'https://www.20thcenturystudios.com',email:'',phone:'',linkedin:'',address:'',contact_name:'',works:'Night and the City',priority:'C',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'ovation',name:'Ovation TV',category:'distributor',country:'USA',website:'https://www.ovationtv.com',email:'',phone:'',linkedin:'',address:'',contact_name:'',works:'Hollywood Is Like HS',priority:'C',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'channel4',name:'Channel 4',category:'distributor',country:'UK',website:'https://www.channel4.com',email:'',phone:'',linkedin:'',address:'',contact_name:'',works:'The Cyberbully',priority:'C',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+
+  // ==================== PRODUCTION (v4 مختصرة) ====================
+  {id:'ogm-pictures',name:'OGM Pictures',category:'production',country:'تركيا',website:'http://ogmpictures.com',email:'',phone:'+90 212 249 50 74',linkedin:'https://www.linkedin.com/company/ogmpictures',address:'Istanbul',contact_name:'',works:'Taşacak Bu Deniz (70 حلقة)',priority:'A',notes:'صيغة: firstname@ogmpictures.com',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'cream-prod',name:'Cream Productions',category:'production',country:'كندا',website:'https://www.creamproductions.com',email:'info@creamproductions.com',phone:'',linkedin:'https://ca.linkedin.com/company/cream-productions',address:'',contact_name:'A. Alimirza',works:'Fear Thy Neighbor',priority:'A',notes:'aalimirza@creamproductions.com',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'rock-oyster',name:'Rock Oyster Media',category:'production',country:'UK',website:'https://www.rockoystermedia.co.uk',email:'',phone:'01752 987651',linkedin:'',address:'',contact_name:'',works:'Ainsley',priority:'B',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'ficcion',name:'Ficción Producciones',category:'production',country:'إسبانيا',website:'https://ficcion-producciones.com',email:'administracion@ficcion-producciones.com',phone:'+34 981 536 630',linkedin:'https://an.linkedin.com/company/ficcion-producciones',address:'Ames',contact_name:'Julio Fernandez',works:'Punto Nemo',priority:'A',notes:'julio@ficcion-producciones.com',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'ukbar',name:'Ukbar Filmes',category:'production',country:'البرتغال',website:'https://www.ukbarfilmes.com',email:'mail@ukbarfilmes.com',phone:'+351 213 149 326',linkedin:'https://pt.linkedin.com/company/ukbar-filmes',address:'Lisboa',contact_name:'Sandra Paulo',works:'Punto Nemo',priority:'A',notes:'distrib@ukbarfilmes.com',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'motorvision',name:'Motorvision Group',category:'production',country:'ألمانيا',website:'https://motorvision-group.com',email:'info@motorvision.tv',phone:'+49-89-1222814-0',linkedin:'',address:'München',contact_name:'',works:'Motorvision/حلقات سباق',priority:'B',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'timsb',name:'TIMS&B Productions',category:'production',country:'تركيا',website:'https://timsbi.tv',email:'info@timsbi.tv',phone:'+90 212 283 42 42',linkedin:'https://www.linkedin.com/company/tims-productions',address:'Istanbul',contact_name:'Selin Arat',works:'VITORIA / Gülperi',priority:'A',notes:'مديرة العمليات الدولية',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'sp-televisao',name:'SP Televisão',category:'production',country:'البرتغال',website:'https://www.sptelevisao.pt',email:'geral@sptelevisao.pt',phone:'+351 21 426 14 64',linkedin:'',address:'Cacém',contact_name:'',works:'VITORIA PT',priority:'A',notes:'gabinete.comunicacao@sptelevisao.pt',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'this-machine',name:'This Machine (Sony)',category:'production',country:'USA',website:'https://www.thismachine.net',email:'',phone:'',linkedin:'https://www.linkedin.com/company/this-machine',address:'',contact_name:'',works:'Esports World Cup: Level Up',priority:'A',notes:'عبر WME: 310-285-9000',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'balich',name:'Balich Wonder Studio',category:'production',country:'إيطاليا/السعودية',website:'https://www.balichwonderstudio.com',email:'jobs@balichws.com',phone:'+39 02 8343 8672',linkedin:'https://www.linkedin.com/company/balich-wonder-studio',address:'',contact_name:'',works:'Esports World Cup Live',priority:'A',notes:'recruiting.ksa@balichws.com',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'img',name:'IMG (Endeavor)',category:'production',country:'UK/USA',website:'https://www.img.com',email:'videoarchive@img.com',phone:'+44 20 8233 6510',linkedin:'https://www.linkedin.com/company/img',address:'',contact_name:'',works:'Esports WC Broadcast',priority:'A',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'surec',name:'Süreç Film',category:'production',country:'تركيا',website:'https://www.surecfilm.com',email:'',phone:'',linkedin:'',address:'',contact_name:'',works:'Güneşin Kızları',priority:'B',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'huace-media',name:'Huace Media',category:'production',country:'الصين',website:'https://www.huacemedia.com',email:'zhuliangjie@huacemedia.com',phone:'',linkedin:'',address:'',contact_name:'Zhu Liangjie',works:'Go Go Squid',priority:'B',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'brink',name:'Brink Films',category:'production',country:'USA',website:'https://www.brink.com',email:'',phone:'5206289600',linkedin:'https://www.linkedin.com/company/brink',address:'',contact_name:'',works:'The Fuzz',priority:'B',notes:'صيغة: first@brink.com',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'tribeca',name:'Tribeca Productions',category:'production',country:'USA',website:'https://tribecafilm.com',email:'tribecastudios@tribecafilm.com',phone:'212-941-4000',linkedin:'https://www.linkedin.com/company/tribeca-productions',address:'NYC',contact_name:'Neelam Vaswani',works:'Night and the City',priority:'A',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'alloy',name:'Alloy Entertainment',category:'production',country:'USA',website:'https://alloyentertainment.com',email:'thecollaborative@alloyentertainment.com',phone:'323-801-1373',linkedin:'https://www.linkedin.com/company/alloy-entertainment',address:'Burbank',contact_name:'',works:'Hollywood Is Like HS',priority:'A',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'raw-tv',name:'Raw TV',category:'production',country:'UK',website:'https://www.raw.co.uk',email:'accounts@raw.co.uk',phone:'+44 20 7554 2100',linkedin:'https://www.linkedin.com/company/raw-tv',address:'London',contact_name:'',works:'The Cyberbully',priority:'A',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'coin-operated',name:'Coin Operated Films',category:'production',country:'USA',website:'',email:'coinoperatedfilms@gmail.com',phone:'',linkedin:'',address:'',contact_name:'Mia Maniscalco',works:'Imperfections',priority:'A',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'overnight',name:'Overnight Pictures',category:'production',country:'USA',website:'',email:'',phone:'212-625-0530',linkedin:'',address:'15 Mercer St, NYC',contact_name:'',works:'Pocketman Cargoboy',priority:'B',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'after-dark',name:'After Dark Films',category:'production',country:'USA',website:'https://afterdarkfilms.com',email:'info@afterdarkfilms.com',phone:'310-270-4260',linkedin:'',address:'LA',contact_name:'Courtney Solomon',works:'Getaway',priority:'A',notes:'csolomon@afterdarkfilms.com',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'spooky',name:'Spooky Pictures',category:'production',country:'USA',website:'https://www.spookypictures.com',email:'',phone:'',linkedin:'https://www.linkedin.com/company/spooky-pictures',address:'Santa Monica',contact_name:'',works:'Watcher',priority:'B',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'wwe-studios',name:'WWE Studios',category:'production',country:'USA',website:'https://www.wwe.com/studios',email:'',phone:'',linkedin:'https://www.linkedin.com/company/wwe',address:'',contact_name:'',works:"That's What I Am",priority:'B',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'di-bonaventura',name:'Di Bonaventura Pictures',category:'production',country:'USA',website:'',email:'',phone:'323-956-5454',linkedin:'',address:'5555 Melrose Ave, LA',contact_name:'',works:'Shooter',priority:'B',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'cine-relevante',name:'Cine Relevante',category:'production',country:'USA',website:'',email:'',phone:'',linkedin:'',address:'',contact_name:'',works:'Once Upon a Time in Queens',priority:'B',notes:'+ Fuzzy Productions',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'fuzzy',name:'Fuzzy Productions',category:'production',country:'USA',website:'',email:'',phone:'',linkedin:'',address:'79-03 Woodhaven Blvd, NY',contact_name:'',works:'Once Upon a Time in Queens',priority:'C',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'beacon',name:'Beacon Films',category:'production',country:'USA',website:'',email:'',phone:'',linkedin:'',address:'125 S Barrington Pl, LA',contact_name:'',works:'Manhattan Romance',priority:'C',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'blueprint',name:'Blueprint Entertainment',category:'production',country:'كندا',website:'',email:'',phone:'',linkedin:'',address:'Toronto/LA',contact_name:'',works:'Playing House',priority:'C',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'yellow-hat',name:'Yellow Hat Productions',category:'production',country:'USA',website:'',email:'',phone:'',linkedin:'',address:'435 Holland Ave, LA',contact_name:'',works:'Science Boys',priority:'C',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'dos-corazones',name:'Dos Corazones Films',category:'production',country:'المكسيك',website:'',email:'',phone:'',linkedin:'',address:'Mexico City',contact_name:'',works:'Max and Me',priority:'C',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'newland',name:'NewLand Films',category:'production',country:'المكسيك',website:'',email:'',phone:'',linkedin:'',address:'',contact_name:'',works:'Max and Me',priority:'C',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'media-world',name:'Media World Features',category:'production',country:'أستراليا',website:'',email:'',phone:'',linkedin:'',address:'',contact_name:'',works:'The Silver Brumby',priority:'C',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'propaganda',name:'Propaganda Films (منتهية)',category:'production',country:'USA',website:'',email:'',phone:'',linkedin:'',address:'',contact_name:'',works:'Nurse Betty',priority:'C',notes:'منتهية',status:'excluded',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'les-films-ariane',name:'Les Films Ariane (منتهية)',category:'production',country:'فرنسا',website:'',email:'',phone:'',linkedin:'',address:'',contact_name:'',works:'Reunion',priority:'C',notes:'منتهية',status:'excluded',assigned_to:'',contact_date:'',contact_notes:''},
+
+  // ==================== AI DATA (v4 مختصرة) ====================
+  {id:'appen',name:'Appen',category:'ai-data',country:'أستراليا/USA',website:'https://appen.com/partners/',email:'partners@appen.com',phone:'+1 206-800-2101',linkedin:'',address:'',contact_name:'',works:'',priority:'A',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'telus',name:'Telus International',category:'ai-data',country:'كندا',website:'https://www.telusinternational.com',email:'TI_AICommunitySupport@telusinternational.com',phone:'1.800.306.1586',linkedin:'',address:'',contact_name:'',works:'',priority:'A',notes:'صيغة: first.last@',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'oneforma',name:'OneForma (Centific)',category:'ai-data',country:'USA',website:'https://www.oneforma.com',email:'sales@oneforma.com',phone:'',linkedin:'',address:'',contact_name:'',works:'',priority:'A',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'shaip',name:'Shaip',category:'ai-data',country:'USA/الهند',website:'https://www.shaip.com',email:'data-sourcing@shaip.com',phone:'+1 855 338 2789',linkedin:'',address:'',contact_name:'',works:'',priority:'A',notes:'sourcingteam@shaip.com',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'defined-ai',name:'Defined.ai',category:'ai-data',country:'USA',website:'https://www.defined.ai',email:'sales@defined.ai',phone:'+351 932 265 688',linkedin:'',address:'',contact_name:'Francisco España',works:'',priority:'A',notes:'First.Last@defined.ai',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'resemble',name:'Resemble AI',category:'ai-data',country:'كندا',website:'https://www.resemble.ai',email:'team@resemble.ai',phone:'',linkedin:'',address:'',contact_name:'',works:'',priority:'A',notes:'partners@resemble.ai',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'wellsaid',name:'WellSaid Labs',category:'ai-data',country:'USA',website:'https://wellsaidlabs.com',email:'support@wellsaidlabs.com',phone:'1-425-276-1499',linkedin:'',address:'',contact_name:'',works:'',priority:'B',notes:'actors@wellsaidlabs.com',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'playht',name:'Play.ht',category:'ai-data',country:'USA',website:'https://play.ht',email:'support@play.ht',phone:'',linkedin:'',address:'',contact_name:'',works:'',priority:'B',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'lovo',name:'LOVO AI',category:'ai-data',country:'USA',website:'https://lovo.ai',email:'hello@lovo.ai',phone:'',linkedin:'',address:'',contact_name:'',works:'',priority:'B',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'lionbridge',name:'Lionbridge AI',category:'ai-data',country:'USA',website:'https://www.lionbridge.com',email:'Harry.Powell@lionbridge.com',phone:'+44 1173 729746',linkedin:'',address:'',contact_name:'Harry Powell',works:'',priority:'B',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'transperfect-dataforce',name:'TransPerfect / DataForce',category:'ai-data',country:'USA',website:'https://www.transperfect.com',email:'DataForce.Sourcing@transperfect.com',phone:'',linkedin:'',address:'',contact_name:'',works:'',priority:'B',notes:'dataforce@transperfect.com',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'lxt',name:'LXT',category:'ai-data',country:'كندا',website:'https://www.lxt.ai',email:'accounting@lxt.ai',phone:'(905) 615-1598',linkedin:'',address:'',contact_name:'',works:'',priority:'B',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'innodata',name:'Innodata',category:'ai-data',country:'USA',website:'https://innodata.com',email:'info@innodata.com',phone:'201-371-8000',linkedin:'',address:'',contact_name:'Dianne Baker',works:'',priority:'B',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'dataocean',name:'DataOcean AI',category:'ai-data',country:'—',website:'https://dataoceanai.com',email:'contact@dataoceanai.com',phone:'0552-3973766',linkedin:'',address:'',contact_name:'',works:'',priority:'B',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'speechocean',name:'Speechocean',category:'ai-data',country:'الصين',website:'https://www.speechocean.com',email:'ad@speechocean.com',phone:'+86-10-62660928',linkedin:'',address:'',contact_name:'',works:'',priority:'C',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'nexdata',name:'Nexdata',category:'ai-data',country:'الصين',website:'https://nexdata.ai',email:'contact@nexdata.ai',phone:'',linkedin:'',address:'',contact_name:'',works:'',priority:'C',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'datatang',name:'Datatang',category:'ai-data',country:'الصين',website:'https://www.datatang.com',email:'affair@datatang.com',phone:'010-53938660',linkedin:'',address:'',contact_name:'',works:'',priority:'C',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'aqlama',name:'Aqlama',category:'ai-data',country:'مصر',website:'',email:'info@aqlama.com',phone:'',linkedin:'',address:'',contact_name:'',works:'',priority:'B',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'geopoll',name:'GeoPoll',category:'ai-data',country:'USA',website:'https://www.geopoll.com',email:'info@geopoll.com',phone:'303-531-5505',linkedin:'',address:'',contact_name:'',works:'',priority:'C',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'unidata',name:'UniData',category:'ai-data',country:'الإمارات',website:'',email:'',phone:'',linkedin:'',address:'دبي',contact_name:'',works:'',priority:'C',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'macgence',name:'Macgence',category:'ai-data',country:'الإمارات',website:'https://www.macgence.com',email:'info@macgence.com',phone:'+1 360-209-8904',linkedin:'',address:'دبي',contact_name:'',works:'',priority:'B',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'contalents',name:'Contalents',category:'ai-data',country:'الإمارات',website:'https://contalents.com',email:'almuhairi@contalents.com',phone:'',linkedin:'',address:'',contact_name:'',works:'',priority:'A',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'quantum-label',name:'Quantum Label AI',category:'ai-data',country:'—',website:'',email:'mahirshariyer03@gmail.com',phone:'',linkedin:'',address:'',contact_name:'',works:'',priority:'B',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'ebanah',name:'Ebanah',category:'ai-data',country:'عُمان',website:'https://ebanah.com',email:'info@ebanah.com',phone:'',linkedin:'',address:'',contact_name:'',works:'',priority:'A',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'skyfall',name:'Skyfall AI',category:'ai-data',country:'—',website:'https://skyfall.ai',email:'',phone:'',linkedin:'',address:'',contact_name:'',works:'',priority:'C',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'belake',name:'Belake Research',category:'ai-data',country:'EMEA',website:'https://belake.com',email:'enquiries@belake.com',phone:'',linkedin:'',address:'',contact_name:'',works:'',priority:'B',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'infomineo',name:'Infomineo',category:'ai-data',country:'—',website:'https://infomineo.com',email:'info@infomineo.com',phone:'',linkedin:'',address:'',contact_name:'',works:'',priority:'B',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'dialect-data',name:'Dialect Data',category:'ai-data',country:'—',website:'',email:'',phone:'',linkedin:'',address:'',contact_name:'',works:'',priority:'C',notes:'ناشئة',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'verbalscripts',name:'Verbalscripts',category:'ai-data',country:'—',website:'',email:'',phone:'',linkedin:'',address:'',contact_name:'',works:'',priority:'C',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+
+  // ==================== LOCALIZATION (نسخة سابقة) ====================
+  {id:'noon',name:'Noon Language Solutions',category:'localization',country:'الإمارات',website:'https://noonsolutions.net',email:'info@noonsolutions.net',phone:'+971 54 328 9464',linkedin:'',address:'دبي',contact_name:'',works:'',priority:'A',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'tarjama',name:'Tarjama',category:'localization',country:'الإمارات',website:'https://tarjama.com',email:'info@tarjama.ae',phone:'+971 4 514 6421',linkedin:'',address:'',contact_name:'Nada Essam',works:'',priority:'B',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'panda-voiceover',name:'Panda Voiceover',category:'localization',country:'الشرق الأوسط',website:'',email:'info@pandavoiceover.com',phone:'+966 597 569 969',linkedin:'',address:'',contact_name:'',works:'',priority:'A',notes:'WhatsApp',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'deafcat',name:'DeafCat Studios',category:'localization',country:'لبنان/الإمارات',website:'https://deafcatstudios.com',email:'',phone:'971525860190',linkedin:'',address:'',contact_name:'',works:'',priority:'B',notes:'lastName@deafcatstudios.com',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'east-localize',name:'EAST Localize',category:'localization',country:'أيرلندا/مصر',website:'https://east-localize.com',email:'europe@east-localize.com',phone:'+353(0)15563551',linkedin:'',address:'',contact_name:'',works:'',priority:'A',notes:'asia@east-localize.com',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'volna',name:'Volna',category:'localization',country:'لبنان/سوريا',website:'',email:'',phone:'',linkedin:'',address:'',contact_name:'',works:'',priority:'B',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'alugha',name:'Alugha GmbH',category:'localization',country:'ألمانيا',website:'https://alugha.com',email:'hello@alugha.com',phone:'+49 621 490 730-100',linkedin:'',address:'',contact_name:'',works:'',priority:'B',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'accent-network',name:'Accent Network',category:'localization',country:'—',website:'https://accentnetwork.com',email:'',phone:'+1 512-593-5007',linkedin:'',address:'',contact_name:'',works:'',priority:'C',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'4localize',name:'4Localize',category:'localization',country:'—',website:'https://4localize.com',email:'',phone:'',linkedin:'',address:'',contact_name:'',works:'',priority:'C',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+
+  // ==================== PLATFORMS ====================
+  {id:'mercor',name:'Mercor',category:'platform',country:'USA',website:'https://mercor.com',email:'',phone:'',linkedin:'',address:'',contact_name:'',works:'',priority:'A',notes:'175$/ساعة',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'upwork',name:'Upwork',category:'platform',country:'USA',website:'https://www.upwork.com',email:'',phone:'',linkedin:'',address:'',contact_name:'',works:'',priority:'C',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'voices',name:'Voices',category:'platform',country:'كندا',website:'https://www.voices.com',email:'',phone:'',linkedin:'',address:'',contact_name:'',works:'',priority:'B',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'starnow',name:'StarNow',category:'platform',country:'نيوزيلندا',website:'https://www.starnow.com',email:'',phone:'',linkedin:'',address:'',contact_name:'',works:'',priority:'C',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'twine',name:'Twine',category:'platform',country:'USA',website:'https://www.twine.net',email:'',phone:'',linkedin:'',address:'',contact_name:'',works:'',priority:'C',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'taskify-ai',name:'Taskify AI',category:'platform',country:'الإمارات',website:'',email:'',phone:'',linkedin:'',address:'دبي',contact_name:'',works:'',priority:'B',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'josh-talks',name:'Josh Talks AI',category:'platform',country:'الهند',website:'',email:'',phone:'',linkedin:'',address:'',contact_name:'',works:'',priority:'C',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'lilt',name:'LILT',category:'platform',country:'USA',website:'https://lilt.com',email:'',phone:'',linkedin:'',address:'',contact_name:'',works:'',priority:'B',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'invisible',name:'Invisible Technologies',category:'platform',country:'USA',website:'https://www.invisible.co',email:'',phone:'',linkedin:'',address:'',contact_name:'',works:'',priority:'B',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'agents-only',name:'Agents Only Technologies',category:'platform',country:'—',website:'',email:'',phone:'',linkedin:'',address:'',contact_name:'',works:'',priority:'C',notes:'',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'vitrina',name:'Vitrina.ai',category:'platform',country:'—',website:'https://vitrina.ai',email:'',phone:'',linkedin:'',address:'',contact_name:'',works:'',priority:'A',notes:'منصة ربط استوديوهات الدبلجة بالموزعين',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'hunter',name:'Hunter.io',category:'platform',country:'—',website:'https://hunter.io',email:'',phone:'',linkedin:'',address:'',contact_name:'',works:'',priority:'B',notes:'أداة بحث إيميلات',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+  {id:'apollo',name:'Apollo.io',category:'platform',country:'—',website:'https://apollo.io',email:'',phone:'',linkedin:'',address:'',contact_name:'',works:'',priority:'B',notes:'قاعدة بيانات B2B',status:'not_contacted',assigned_to:'',contact_date:'',contact_notes:''},
+
+  // ==================== YOUTUBE CHANNELS (جديد) ====================
+  Y('infographics-show','The Infographics Show','USA','business@theinfographicsshow.com','A','15.1M','تعليم ووثائقيات'),
+  Y('dhar-mann','Dhar Mann','USA','contact@dharmann.com','A','23M','دراما قصيرة — business@dharmann.com'),
+  Y('kurzgesagt','Kurzgesagt — In a Nutshell','ألمانيا','business@kurzgesagt.org','A','22M','علوم وتبسيط'),
+  Y('law-crime','Law&Crime Network','USA','business@lawandcrime.com','B','7.3M','وثائقيات وقضايا'),
+  Y('mentour-pilot','Mentour Pilot','UK','petter@mentourpilot.com','B','2.2M','طيران ووثائقيات'),
+  Y('military-show','The Military Show','—','business@themilitaryshow.com','B','1.7M','عسكري ووثائقيات'),
+  Y('123go-arabic','123 GO! Arabic (Soulchannels)','—','partnership@thesoul-publishing.com','A','1.4M','ترفيه — Soul Publishing'),
+  Y('mkbhd','MKBHD (Marques Brownlee)','USA','marques@mkbhd.com','A','18M','تقنية ومراجعات'),
+  Y('mmoshaya','mmoshaya (عائلة مشيع)','السعودية','business@mmoshaya.com','A','23M','عربي عائلي'),
+  Y('cocomelon','Cocomelon — Moonbug','USA','hello@moonbug.com','A','170M','أطفال — Moonbug'),
+  Y('veritasium','Veritasium','USA','business@veritasium.com','A','15.8M','تعليمي وعلوم — Derek Muller'),
+  Y('mark-rober','Mark Rober','USA','business@markrober.org','A','55M','تكنولوجيا واختراعات — 30+ لغة'),
+  Y('vsauce','VSauce (Michael Stevens)','USA','hello@vsauce.com','A','21M','فلسفة وعلوم'),
+  Y('smarter-every-day','SmarterEveryDay','USA','smartereverydaybusiness@gmail.com','B','11.2M','تجارب هندسية'),
+  Y('real-engineering','Real Engineering','UK','real.engineering.biiz@gmail.com','A','4.3M','وثائقيات هندسية'),
+  Y('mustard','Mustard','—','mustardchannel@gmail.com','B','1.8M','طيران وتاريخ ميكانيكي'),
+  Y('johnny-harris','Johnny Harris','USA','johnny@brightbeammedia.com','A','5.2M','صحافة وثائقية'),
+  Y('brave-wilderness','Brave Wilderness','USA','info@bravewilderness.com','B','21M','عالم الحيوان'),
+  Y('nile-red','NileRed','كندا','nilered@select.co','B','6.1M','كيمياء — Select Management'),
+  Y('practical-eng','Practical Engineering','USA','gradymizer@gmail.com','B','3.9M','هندسة مدنية'),
+  Y('stuff-made-here','Stuff Made Here','USA','stuffmadehere@select.co','A','4.5M','روبوتات — Select Management'),
+  Y('coldfusion','ColdFusion','—','coldfusion@standard.tv','A','4.6M','وثائقيات تكنولوجيا — Standard TV'),
+  Y('wendover','Wendover Productions','USA','wendover@standard.tv','A','4.3M','اقتصاد ولوجستيات — Standard'),
+  Y('reallifelore','RealLifeLore','USA','reallifelore@standard.tv','A','7.3M','جغرافيا وسياسة — Standard'),
+  Y('hacksmith','Hacksmith Industries','كندا','business@hacksmith.tech','B','15.1M','صناعة أسلحة الأفلام'),
+  Y('geowizard','GeoWizard','UK','geowizardbusiness@gmail.com','B','1.3M','تحديات جغرافية'),
+  Y('how-to-make-everything','How To Make Everything','USA','contact@makeeverything.tv','B','1.7M','صناعة وتاريخ'),
+  Y('primitive-tech','Primitive Technology','أستراليا','primitivetechnologycontact@gmail.com','B','10.9M','بناء بدائي'),
+  Y('vsauce2','Vsauce2','USA','kevin@vsauce2.com','B','4.5M','رياضيات وألغاز'),
+  Y('physics-girl','Physics Girl','USA','physicsgirlbusiness@gmail.com','B','3.2M','فيزياء وتجارب'),
+  Y('jamila-musayeva','Jamila Musayeva','أذربيجان','info@jamilamusayeva.com','B','—','آداب وبروتوكول — EN/RU'),
+  Y('max-chernov','Max Chernov','سنغافورة','maxchernovYT@gmail.com','B','—','مقابلات — max@maxchernov.sg'),
+  Y('julie-nolke','Julie Nolke','كندا','julie@28thave.com','B','—','كوميديا اسكتشات'),
+  Y('niko-omilana','Niko Omilana','UK','NikoEnquiries@gmail.com','B','—','كوميديا'),
+  Y('impractical-jokers','Impractical Jokers','USA','JayMiller@NorthSouth.tv','A','—','برنامج مقالب — Jay Miller'),
+  Y('ruhi-cenet','Ruhi Cenet Documentaries','تركيا','hello@ruhicenetmedya.com','A','—','وثائقيات — 19 لغة — ruhicenet@volta.social'),
+  Y('seeds-discovery','Seeds of Discovery','—','floriancroisepro@gmail.com','B','—','وثائقي/استكشاف'),
+  Y('secondhand-therapy','Secondhand Therapy Podcast','USA','business@secondhandtherapypod.com','B','—','بودكاست — 818-850-2448'),
+  Y('tubtube-podcast','TubTube Podcast','—','TubTubePodcast@proton.me','C','—','بودكاست تاريخ'),
+  Y('talal','Talal','السعودية','','B','—','محتوى متنوع عربي'),
+  Y('abu-faisal','Abu Faisal','السعودية','','B','—','ألعاب وكوميديا عربي'),
+  Y('eslam-shehaby','Eslam El Shehaby','مصر','','C','—','محتوى متنوع عربي'),
+  Y('omar-hadary','Omar El-Hadary','مصر','','C','—','محتوى تعليمي عربي'),
+
+  // ==================== LOCALIZATION PARTNERS (جديد) ====================
+  L('zoo-digital','ZOO Digital','UK/دبي','info@zoodigital.com','','A','dubai@zoodigital.com — شريك دبلجة رسمي','Dubbing Studio Partner'),
+  L('vsi','VSI','عالمي','info@vsi.tv','','A','نموذج تواصل واضح للأشخاص والشركات','Arabic Dubbing Partner'),
+  L('iyuno','Iyuno','عالمي','','','A','Vendor Onboarding — تقديم Company Profile + Reel','Vendor / Regional Partner'),
+  L('transperfect-media','TransPerfect Media','USA/عالمي','media@transperfect.com','','A','Media Localization','Arabic Dubbing Vendor'),
+  L('el-turco','El Turco','إقليمي','','','A','White-label / Overflow','Regional Partner'),
+  L('sama-art','Sama Art','الإمارات','','+971 4 440 8933','A','شريك دبلجة Netflix MENA (NP3)','Subcontracting'),
+  L('magnon-sancus','Magnon Sancus','الهند/عالمي','','','B','Become a Vendor Partner — Business Enquiry Form','Strategic Vendor'),
+  L('keywords-studios','Keywords Studios','عالمي','','','B','Media & Entertainment → Content Localization','Localization Partner'),
+  L('smartcat','Smartcat','عالمي','','','A','Marketplace — إنشاء Company Profile','Vendor Network'),
+  L('proz','ProZ','عالمي','','','B','1.7M+ مستخدم — Jobs + LSP Networking','Marketplace'),
+  L('casting-call-club','Casting Call Club','USA','','','B','1.1M موهبة — 18,000 دور شهرياً','Voice/Dubbing Marketplace'),
+
+  // ==================== COMPETITORS (جديد) ====================
+  C('iph-studios','IPH Studios','الإمارات','خبرة 100,000+ ساعة — أسعار مرتفعة — بطيئة في المشاريع الصغيرة','B'),
+  C('tania-production','Tania Production','الإمارات','خبرة منذ 1992 — تركيز على المسلسلات الطويلة','B'),
+  C('studio52','Studio52','الإمارات','خبرة 48 عاماً — أسعار مرتفعة للمشاريع الصغيرة','B'),
+  C('linxstream','Linxstream Media','الإمارات','ما بعد الإنتاج — جودة عالية لكن غير مرنة','B'),
+];
+
+const STORAGE_KEY = 'oneplace_crm_v5';
+let companies = [];
+let currentTab = 'all';
+let editingId = null;
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) { companies = JSON.parse(raw); }
+    else { companies = JSON.parse(JSON.stringify(SEED)); saveData(); }
+  } catch(e) { companies = JSON.parse(JSON.stringify(SEED)); saveData(); }
+}
+function saveData() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(companies)); } catch(e) {}
+}
+
+function handleLogin() {
+  const pass = document.getElementById('passwordInput').value;
+  if (pass === 'oneplace2026' || pass === 'admin') {
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    loadData(); render();
+  } else { alert('كلمة المرور غير صحيحة'); }
+}
+function logout() {
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('loginScreen').style.display = 'flex';
+  document.getElementById('passwordInput').value = '';
+}
+function saveUser() {
+  localStorage.setItem('oneplace_user', document.getElementById('userSelect').value);
+}
+function setTab(t) { currentTab = t; document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.status === t)); render(); }
+
+function getFiltered() {
+  const q = document.getElementById('searchBox').value.toLowerCase().trim();
+  const cat = document.getElementById('catFilter').value;
+  const prio = document.getElementById('prioFilter').value;
+  return companies.filter(c => {
+    if (currentTab !== 'all' && c.status !== currentTab) return false;
+    if (cat && c.category !== cat) return false;
+    if (prio && c.priority !== prio) return false;
+    if (q) {
+      const hay = [c.name, c.country, c.email, c.phone, c.contact_name, c.notes, c.works, c.address].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function render() {
+  const list = getFiltered();
+  const cnt = {all: companies.length, not_contacted:0, contacted:0, excluded:0};
+  companies.forEach(c => { if (cnt[c.status] !== undefined) cnt[c.status]++; });
+  document.getElementById('cnt-all').textContent = cnt.all;
+  document.getElementById('cnt-not').textContent = cnt.not_contacted;
+  document.getElementById('cnt-yes').textContent = cnt.contacted;
+  document.getElementById('cnt-exc').textContent = cnt.excluded;
+  const catCounts = {};
+  companies.forEach(c => catCounts[c.category] = (catCounts[c.category]||0)+1);
+  document.getElementById('stats').innerHTML = `
+    <div class="stat"><div class="num">${cnt.all}</div><div class="lbl">إجمالي</div></div>
+    <div class="stat"><div class="num" style="color:#92400e">${cnt.not_contacted}</div><div class="lbl">لم يتم التواصل</div></div>
+    <div class="stat"><div class="num" style="color:#16a34a">${cnt.contacted}</div><div class="lbl">تم التواصل</div></div>
+    <div class="stat"><div class="num" style="color:#5b21b6">${catCounts.youtube||0}</div><div class="lbl">قنوات يوتيوب</div></div>
+    <div class="stat"><div class="num" style="color:#dc2626">${cnt.excluded}</div><div class="lbl">مستبعد</div></div>
+  `;
+  const tbody = list.map(c => `
+    <tr>
+      <td class="name-cell">${esc(c.name)}</td>
+      <td><span class="cat-badge cat-${c.category}">${CAT_LABELS[c.category]||c.category}</span></td>
+      <td>${esc(c.country)}</td>
+      <td><span class="prio-${c.priority} cat-badge">${c.priority}</span></td>
+      <td>${c.email ? `<span class="email-txt">${esc(c.email)}</span>` : '—'}</td>
+      <td>${c.phone ? `<span style="font-size:12px">${esc(c.phone)}</span>` : '—'}</td>
+      <td>${c.website ? `<a href="${esc(c.website)}" target="_blank" style="color:var(--accent);font-size:12px">${esc(c.website.replace(/^https?:\/\//,''))}</a>` : '—'}</td>
+      <td><span class="status-badge status-${c.status}">${STATUS_LABELS[c.status]}</span></td>
+      <td>${esc(c.assigned_to || '—')}</td>
+      <td>
+        <div class="actions">
+          <button class="act-btn act-edit" onclick="openEditModal('${c.id}')">تعديل</button>
+          <button class="act-btn act-toggle" onclick="toggleStatus('${c.id}')">${c.status === 'contacted' ? 'إرجاع' : '✓'}</button>
+          <button class="act-btn act-del" onclick="deleteCompany('${c.id}')">حذف</button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+  document.getElementById('tableContainer').innerHTML = `
+    <table>
+      <thead><tr>
+        <th>الشركة</th><th>الفئة</th><th>الدولة</th><th>الأولوية</th><th>البريد</th><th>الهاتف</th><th>الموقع</th><th>الحالة</th><th>المسؤول</th><th>إجراءات</th>
+      </tr></thead>
+      <tbody>${tbody || '<tr><td colspan="10" class="empty">لا توجد شركات مطابقة</td></tr>'}</tbody>
+    </table>
+  `;
+}
+
+function esc(s) { return (s||'').toString().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function openAddModal() {
+  editingId = null;
+  document.getElementById('modalTitle').textContent = 'إضافة شركة جديدة';
+  document.getElementById('companyForm').reset();
+  document.getElementById('f-id').value = '';
+  document.getElementById('f-status').value = 'not_contacted';
+  document.getElementById('modal').classList.add('open');
+}
+
+function openEditModal(id) {
+  const c = companies.find(x => x.id === id);
+  if (!c) return;
+  editingId = id;
+  document.getElementById('modalTitle').textContent = 'تعديل: ' + c.name;
+  document.getElementById('f-id').value = id;
+  ['name','category','country','priority','website','email','phone','linkedin','address','contact_name','works','notes','status','assigned_to','contact_date','contact_notes'].forEach(k => {
+    const el = document.getElementById('f-' + k);
+    if (el) el.value = c[k] || '';
+  });
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+
+function handleSubmit(e) {
+  e.preventDefault();
+  const data = {};
+  ['name','category','country','priority','website','email','phone','linkedin','address','contact_name','works','notes','status','assigned_to','contact_date','contact_notes'].forEach(k => {
+    data[k] = document.getElementById('f-' + k).value.trim();
+  });
+  if (editingId) {
+    const idx = companies.findIndex(x => x.id === editingId);
+    companies[idx] = { ...companies[idx], ...data };
+  } else {
+    data.id = 'c-' + Date.now() + '-' + Math.random().toString(36).slice(2,7);
+    companies.push(data);
+  }
+  saveData(); closeModal(); render();
+}
+
+function toggleStatus(id) {
+  const c = companies.find(x => x.id === id);
+  if (!c) return;
+  if (c.status === 'contacted') { c.status = 'not_contacted'; c.contact_date = ''; }
+  else { c.status = 'contacted'; c.contact_date = new Date().toISOString().slice(0,10); }
+  saveData(); render();
+}
+
+function deleteCompany(id) {
+  const c = companies.find(x => x.id === id);
+  if (!c) return;
+  if (!confirm(`حذف "${c.name}"؟`)) return;
+  companies = companies.filter(x => x.id !== id);
+  saveData(); render();
+}
+
+function exportCSV() {
+  const cols = ['name','category','country','priority','website','email','phone','linkedin','contact_name','address','works','status','assigned_to','contact_date','contact_notes','notes'];
+  const headers = ['الشركة','الفئة','الدولة','الأولوية','الموقع','البريد','الهاتف','LinkedIn','جهة الاتصال','العنوان','الأعمال','الحالة','المسؤول','تاريخ التواصل','ملاحظات التواصل','ملاحظات'];
+  const rows = companies.map(c => cols.map(k => {
+    let v = (c[k]||'').toString().replace(/"/g,'""');
+    return `"${v}"`;
+  }).join(','));
+  const csv = '\uFEFF' + headers.join(',') + '\n' + rows.join('\n');
+  const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'oneplace_companies_v5_' + new Date().toISOString().slice(0,10) + '.csv';
+  a.click();
+}
+
+loadData();
+const savedUser = localStorage.getItem('oneplace_user');
+if (savedUser) document.getElementById('userSelect').value = savedUser;
+</script>
+</body>
+</html>
