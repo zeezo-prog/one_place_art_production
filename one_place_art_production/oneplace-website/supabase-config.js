@@ -1,3 +1,3 @@
-const SUPABASE_URL = 'https://YOUR-SUPABASE-PROJECT.supabase.co';
-const SUPABASE_KEY = 'YOUR-SUPABASE-KEY';
+const SUPABASE_URL = 'https://kedyasshzdeihelnnnjo.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtlZHlhc3NoemRlaWhlbG5ubmpvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE5NTI1NTQsImV4cCI6MjEwNzUyODU1NH0.eUJSHlOaPMBIzgJE1PNV0CoJAlY5dZCXV_gpr4dab_Q';
 const SUPABASE_TABLE = 'partners';
