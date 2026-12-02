@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,6 +17,11 @@ header .inner{max-width:1100px;margin:0 auto;padding:0 20px;display:flex;align-i
 .brand small{color:var(--muted);font-size:12px}
 .btn-cta{display:inline-block;background:var(--primary);color:#fff;padding:10px 20px;border-radius:8px;font-size:14px;font-weight:700;font-family:inherit;text-decoration:none}
 .btn-cta:hover{background:var(--accent)}
+.lang-bar{background:#fff;border-bottom:1px solid var(--border);padding:10px 0;position:sticky;top:60px;z-index:40}
+.lang-inner{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.lang-btn{background:#fff;border:1.5px solid var(--border);color:var(--primary);padding:7px 14px;border-radius:20px;font-size:13px;cursor:pointer;font-family:inherit;font-weight:600}
+.lang-btn:hover{background:var(--bg)}
+.lang-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
 .hero{background:linear-gradient(135deg,#0a3d62,#1e6fa8);color:#fff;padding:70px 20px 60px;text-align:center}
 .hero h1{font-size:40px;font-weight:800;margin-bottom:14px}
 .hero p{font-size:17px;opacity:.92;max-width:720px;margin:0 auto 28px}
@@ -52,53 +57,65 @@ footer{background:#fff;border-top:1px solid var(--border);padding:26px 0;text-al
   <div class="inner">
     <div class="brand">
       <div class="logo-sm">OP</div>
-      <div><strong>One Place Art Production</strong><small>شبكة الأعمال الفنية والتدويل</small></div>
+      <div><strong>One Place Art Production</strong><small data-i18n="brandSmall">Art & Media Localization Network</small></div>
     </div>
-    <a class="btn-cta" href="#register">Become Partner With Us</a>
+    <a class="btn-cta" href="#register" data-i18n="cta">Become Partner With Us</a>
   </div>
 </header>
 
+<div class="lang-bar">
+  <div class="lang-inner">
+    <button class="lang-btn" data-lang="en" id="lang-en">English</button>
+    <button class="lang-btn" data-lang="ar" id="lang-ar">العربية</button>
+    <button class="lang-btn" data-lang="zh" id="lang-zh">中文</button>
+    <button class="lang-btn" data-lang="ja" id="lang-ja">日本語</button>
+    <button class="lang-btn" data-lang="hi" id="lang-hi">हिन्दी</button>
+    <button class="lang-btn" data-lang="es" id="lang-es">Español</button>
+    <button class="lang-btn" data-lang="tr" id="lang-tr">Türkçe</button>
+  </div>
+</div>
+
 <main>
   <section class="hero">
-    <h1>انضم إلى One Place Art Production</h1>
-    <p>انضم إلى شبكة One Place Art Production للترجمة والتدويل — واربط محتواك مع موزعين، استوديوهات دبلجة، وتعليق بصري حول العالم.</p>
-    <a class="btn" href="#register">Become Partner With Us</a>
+    <h1 data-i18n="heroTitle">Join One Place Art Production</h1>
+    <p data-i18n="heroText">Join the One Place Art Production translation &amp; localization network — connect your content with distributors, dubbing studios and visual effects around the world.</p>
+    <a class="btn" href="#register" data-i18n="heroBtn">Become Partner With Us</a>
   </section>
 
   <section class="section">
     <div class="container">
       <div class="section-title">
-        <h2>لماذا شريك مع One Place Art Production؟</h2>
-        <p>شريك ناجح يمنح محتواه فرصاً جديدة للنشر والتواصل.</p>
+        <h2 data-i18n="sectionTitle">Why Partner With One Place Art Production?</h2>
+        <p data-i18n="sectionSub">A successful partner brings new distribution and reach opportunities for your content.</p>
       </div>
       <div class="features">
         <div class="feature">
           <div class="icon">
             <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
           </div>
-          <h3>توزيع مباشر</h3>
-          <p>ربط محتواك بقاعدة موزعين عالميين ومسؤولين عن نشر المحتوى في أكثر من 100 دولة.</p>
+          <h3 data-i18n="f1Title">Direct Distribution</h3>
+          <p data-i18n="f1Desc">Connect your content with a global network of distributors and licensing partners.</p>
         </div>
         <div class="feature">
           <div class="icon">
             <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v3"/></svg>
           </div>
-          <h3>دبلجة احترافية</h3>
-          <p>ترجمة وتدويل صوتي احترافي بأصوات عربية محترفة ومدربة.</p>
+          <h3 data-i18n="f2Title">Professional Dubbing</h3>
+          <p data-i18n="f2Desc">Professional audio localization with professional Arabic voices.</p>
         </div>
         <div class="feature">
           <div class="icon">
             <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="6" height="6" rx="1"/><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9V7a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M9 15v2a2 2 0 0 1 2 2h2a2 2 0 0 1 2-2v-2"/><path d="M15 9h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2"/><path d="M15 15h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2"/></svg>
           </div>
-          <h3>محتوى للذكاء الاصطناعي</h3>
-          <p>تجهيز محتوى صوتي ومرئي جاهز للاستخدام في نماذج وخدمات الذكاء الاصطناعي.</p>
+          <h3 data-i18n="f3Title">AI Content</h3>
+          <p data-i18n="f3Desc">Prepare audio-visual content for AI models and speech platforms.</p>
         </div>
         <div class="feature">
           <div class="icon">
             <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-6 4 3 5-7"/></svg>
           </div>
-          <h3>تعاون مجزى</h3>
-          <p>عقود تعاونية مجزية تصل إلى ملايين المشاهدين حول العالم.</p>
+          <h3 data-i18n="f4Title">Revenue Sharing</h3>
+          <p data-i18n="f4Desc">Partnership agreements with revenue sharing reaching millions of viewers.</p>
         </div>
       </div>
     </div>
@@ -107,35 +124,36 @@ footer{background:#fff;border-top:1px solid var(--border);padding:26px 0;text-al
   <section class="section" id="register" style="padding-top:0">
     <div class="container">
       <div class="section-title">
-        <h2>Partner Profile — نموذج الشركة الشريكة</h2>
-        <p>املأ بيانات شركتك وسنقوم بالتواصل معكم.</p>
+        <h2 data-i18n="formTitle">Partner Profile — Company Registration Form</h2>
+        <p data-i18n="formSub">Fill in your company details and we will contact you.</p>
       </div>
       <div class="form-card">
-        <div id="partnerSuccess" class="success-box" style="display:none"></div>
+        <div id="partnerSuccess" class="success-box" style="display:none" data-i18n="success">✅ Your company data has been received successfully! The One Place Art Production team will contact you soon. Thank you for joining our partner network!</div>
         <form id="partnerForm" onsubmit="handlePartnerSubmit(event)">
           <div class="form-grid">
-            <div><label>اسم الشركة *</label><input type="text" id="pf-company_name" required></div>
-            <div><label>الموقع الإلكتروني</label><input type="url" id="pf-website" placeholder="https://..."></div>
-            <div><label>الدولة</label><input type="text" id="pf-country"></div>
-            <div><label>جهة الاتصال</label><input type="text" id="pf-contact_name"></div>
-            <div><label>رقم الهاتف</label><input type="text" id="pf-phone"></div>
-            <div><label>عدد الموظفين</label><input type="number" id="pf-employees" min="0"></div>
-            <div><label>أنواع الأجهزة المستخدمة</label><input type="text" id="pf-equipment" placeholder="مثل: كاميرا, معدات بحرية..."></div>
-            <div><label>اللغات التي يقدمونها</label><input type="text" id="pf-languages" placeholder="مثل: الإنجليزية, العربية, الفرنسية..."></div>
-            <div><label>الخبرة</label><input type="text" id="pf-experience" placeholder="مثل: 10 سنوات في الإنتاج"></div>
-            <div><label>الخدمات الإضافية</label><input type="text" id="pf-services" placeholder="مثل: تصوير, مونتاج, تسويق..."></div>
-            <div class="full"><label>المحتوى / الأعمال المرتبطة</label><input type="text" id="pf-content" placeholder="مثل: فيلم, مسلسل, بودكاست..."></div>
-            <div><label>سعر الترجمة للدقيقة ($)</label><input type="number" id="pf-trans_per_min" min="0" step="0.01"></div>
-            <div><label>سعر الترجمة للكلمة ($)</label><input type="number" id="pf-trans_per_word" min="0" step="0.01"></div>
-            <div><label>سعر الدبلجة للدقيقة ($)</label><input type="number" id="pf-dub_per_min" min="0" step="0.01"></div>
-            <div class="full"><label>ملاحظات</label><textarea id="pf-notes"></textarea></div>
+            <div><label data-i18n="l_name">Company Name *</label><input type="text" id="pf-company_name" required></div>
+            <div><label data-i18n="l_website">Website</label><input type="url" id="pf-website" placeholder="https://..."></div>
+            <div><label data-i18n="l_country">Country</label><input type="text" id="pf-country"></div>
+            <div><label data-i18n="l_contact">Contact Person</label><input type="text" id="pf-contact_name"></div>
+            <div><label data-i18n="l_phone">Phone Number</label><input type="text" id="pf-phone"></div>
+            <div><label data-i18n="l_employees">Number of Employees</label><input type="number" id="pf-employees" min="0"></div>
+            <div><label data-i18n="l_equipment">Equipment Types Used</label><input type="text" id="pf-equipment" placeholder="e.g. camera, marine equipment..."></div>
+            <div><label data-i18n="l_languages">Languages Offered</label><input type="text" id="pf-languages" placeholder="e.g. English, Arabic, French..."></div>
+            <div><label data-i18n="l_experience">Experience</label><input type="text" id="pf-experience" placeholder="e.g. 10 years in production"></div>
+            <div><label data-i18n="l_services">Additional Services</label><input type="text" id="pf-services" placeholder="e.g. filming, editing, marketing..."></div>
+            <div class="full"><label data-i18n="l_content">Content / Related Works</label><input type="text" id="pf-content" placeholder="e.g. film, series, podcast..."></div>
+            <div class="full"><label data-i18n="l_portfolio">Portfolio / Works</label><input type="text" id="pf-portfolio" placeholder="e.g. Movie, Series, Documentary..."></div>
+            <div><label data-i18n="l_trans_min">Translation Rate Per Minute ($)</label><input type="number" id="pf-trans_per_min" min="0" step="0.01"></div>
+            <div><label data-i18n="l_trans_word">Translation Rate Per Word ($)</label><input type="number" id="pf-trans_per_word" min="0" step="0.01"></div>
+            <div><label data-i18n="l_dub_min">Dubbing Rate Per Minute ($)</label><input type="number" id="pf-dub_per_min" min="0" step="0.01"></div>
+            <div class="full"><label data-i18n="l_notes">Notes</label><textarea id="pf-notes"></textarea></div>
             <div class="full">
-              <label>صورة الشركة (اختياري)</label>
+              <label data-i18n="l_logo">Company Logo (Optional)</label>
               <input type="file" id="pf-image" accept="image/*">
             </div>
           </div>
           <div class="modal-actions">
-            <button type="submit" class="btn-primary">تسجيل ك شريك</button>
+            <button type="submit" class="btn-primary" id="i-submit" data-i18n="submit">Register as Partner</button>
           </div>
         </form>
       </div>
@@ -145,19 +163,184 @@ footer{background:#fff;border-top:1px solid var(--border);padding:26px 0;text-al
 
 <footer>
   <div class="container">
-    <p>© One Place Art Production — شبكة الشركاء للترجمة والتدويل. جميع الحقوق محفوظة.</p>
+    <p data-i18n="footer">© One Place Art Production — Translation &amp; Localization Partner Network. All rights reserved.</p>
   </div>
 </footer>
 
 <script src="supabase-config.js"></script>
 <script>
+const LANG_KEY = 'op_lang';
+const I18N = {
+  en: {
+    brandSmall: 'Art & Media Localization Network',
+    cta: 'Become Partner With Us',
+    heroTitle: 'Join One Place Art Production',
+    heroText: 'Join the One Place Art Production translation & localization network — connect your content with distributors, dubbing studios and visual effects around the world.',
+    heroBtn: 'Become Partner With Us',
+    sectionTitle: 'Why Partner With One Place Art Production?',
+    sectionSub: 'A successful partner brings new distribution and reach opportunities for your content.',
+    f1Title: 'Direct Distribution', f1Desc: 'Connect your content with a global network of distributors and licensing partners.',
+    f2Title: 'Professional Dubbing', f2Desc: 'Professional audio localization with professional Arabic voices.',
+    f3Title: 'AI Content', f3Desc: 'Prepare audio-visual content for AI models and speech platforms.',
+    f4Title: 'Revenue Sharing', f4Desc: 'Partnership agreements with revenue sharing reaching millions of viewers.',
+    formTitle: 'Partner Profile — Company Registration Form', formSub: 'Fill in your company details and we will contact you.',
+    l_name: 'Company Name *', l_website: 'Website', l_country: 'Country', l_contact: 'Contact Person', l_phone: 'Phone Number', l_employees: 'Number of Employees', l_equipment: 'Equipment Types Used', l_languages: 'Languages Offered', l_experience: 'Experience', l_services: 'Additional Services', l_content: 'Content / Related Works', l_portfolio: 'Portfolio / Works', l_trans_min: 'Translation Rate Per Minute ($)', l_trans_word: 'Translation Rate Per Word ($)', l_dub_min: 'Dubbing Rate Per Minute ($)', l_notes: 'Notes', l_logo: 'Company Logo (Optional)',
+    submit: 'Register as Partner',
+    success: '✅ Your company data has been received successfully! The One Place Art Production team will contact you soon. Thank you for joining our partner network!',
+    footer: '© One Place Art Production — Translation & Localization Partner Network. All rights reserved.'
+  },
+  ar: {
+    brandSmall: 'شبكة الأعمال الفنية والتدويل',
+    cta: 'كن شريكاً معنا',
+    heroTitle: 'انضم إلى One Place Art Production',
+    heroText: 'انضم إلى شبكة الترجمة والتدويل الخاصة بـ One Place Art Production — واربط محتواك مع موزعين واستوديوهات دبلجة وتقنيات البيانات حول العالم.',
+    heroBtn: 'انضم إلى الشريك',
+    sectionTitle: 'لماذا شريك مع One Place Art Production؟',
+    sectionSub: 'الشريك الناجح يمنح محتواه فرصاً جديدة للنشر والتواصل.',
+    f1Title: 'توزيع مباشر', f1Desc: 'اربط محتواك بقاعدة موزعين عالميين وشركاء ترخيص.',
+    f2Title: 'دبلجة احترافية', f2Desc: 'ترجمة وتدويل صوتي احترافي.',
+    f3Title: 'محتوى للذكاء الاصطناعي', f3Desc: 'جهز محتوى صوتي ومرئي للذكاء الاصطناعي.',
+    f4Title: 'تعاون مجزى', f4Desc: 'عقود شراكة مجزية.',
+    formTitle: 'Partner Profile — نموذج الشركة الشريكة', formSub: 'املأ بيانات شركتك وسنقوم بالتواصل معكم.',
+    l_name: 'اسم الشركة *', l_website: 'الموقع الإلكتروني', l_country: 'الدولة', l_contact: 'جهة الاتصال', l_phone: 'رقم الهاتف', l_employees: 'عدد الموظفين', l_equipment: 'أنواع الأجهزة المستخدمة', l_languages: 'اللغات التي يقدمونها', l_experience: 'الخبرة', l_services: 'الخدمات الإضافية', l_content: 'المحتوى / الأعمال المرتبطة', l_portfolio: 'Portfolio / Works', l_trans_min: 'سعر الترجمة للدقيقة ($)', l_trans_word: 'سعر الترجمة للكلمة ($)', l_dub_min: 'سعر الدبلجة للدقيقة ($)', l_notes: 'ملاحظات', l_logo: 'صورة الشركة (اختياري)',
+    submit: 'تسجيل ك شريك',
+    success: '✅ تم استلام بيانات شركتك بنجاح! سيقوم فريق One Place Art Production بالتواصل معكم قريباً. شكراً لمساهمتكم في شبكة الشركاء!',
+    footer: '© One Place Art Production — شبكة الشركاء للترجمة والتدويل. جميع الحقوق محفوظة.'
+  },
+  zh: {
+    brandSmall: '艺术与媒体本地化网络',
+    cta: '加入合作伙伴计划',
+    heroTitle: '加入 One Place Art Production',
+    heroText: '加入 One Place Art Production 的翻译与本地化网络——将您的内容与全球范围内的发行商、配音工作室和视觉特效团队联系起来。',
+    heroBtn: '立即成为合作伙伴',
+    sectionTitle: '为什么选择 One Place Art Production 作为合作伙伴？',
+    sectionSub: '成功的合作伙伴为内容带来了新的发行与传播机会。',
+    f1Title: '直接发行', f1Desc: '将您的内容与全球发行商网络连接起来。',
+    f2Title: '专业配音', f2Desc: '专业音频本地化，拥有专业阿拉伯语配音。',
+    f3Title: 'AI 内容', f3Desc: '为 AI 模型和语音平台准备音视频内容。',
+    f4Title: '收入分成', f4Desc: '收入分成合作协议，可触及数百万观众。',
+    formTitle: '合作伙伴信息 — 公司注册表', formSub: '请填写您的公司信息，我们将与您联系。',
+    l_name: '公司名称 *', l_website: '网站', l_country: '国家/地区', l_contact: '联系人', l_phone: '电话号码', l_employees: '员工数量', l_equipment: '使用的设备类型', l_languages: '提供的语言', l_experience: '经验', l_services: '附加服务', l_content: '内容/相关作品', l_portfolio: 'Portfolio / Works', l_trans_min: '翻译费率（/分钟）($)', l_trans_word: '翻译费率（/字）($)', l_dub_min: '配音费率（/分钟）($)', l_notes: '备注', l_logo: '公司 Logo（可选）',
+    submit: '注册为合作伙伴',
+    success: '✅ 您的公司信息已成功提交！One Place Art Production 团队将尽快与您联系。感谢您加入我们的合作伙伴网络！',
+    footer: '© One Place Art Production — 翻译与本地化合作伙伴网络。保留所有权利。'
+  },
+  ja: {
+    brandSmall: 'アート＆メディアのローカライズネットワーク',
+    cta: 'パートナーになる',
+    heroTitle: 'One Place Art Production に参加する',
+    heroText: 'One Place Art Production の翻訳・ローカライズネットワークに参加し、コンテンツを世界中の配給会社・吹き替えスタジオ・VFX チームとつなぎましょう。',
+    heroBtn: 'パートナーになる',
+    sectionTitle: 'One Place Art Production とパートナーを',
+    sectionSub: '成功したパートナーは、コンテンツに新たな配信と露出の機会をもたらします。',
+    f1Title: '直接配信', f1Desc: '世界中の配給会社ネットワークとつなぎましょう。',
+    f2Title: 'プロフェッショナル吹き替え', f2Desc: 'プロの音声翻訳・ローカライゼーション。',
+    f3Title: 'AI コンテンツ', f3Desc: 'AI モデルや音声プラットフォーム向けに音声・映像コンテンツを準備。',
+    f4Title: '収益分配', f4Desc: '何百万人の視聴者に届く収益分配パートナーシップ。',
+    formTitle: 'パートナー情報 — 企業登録フォーム', formSub: '企業情報をご記入ください。私たちがご連絡します。',
+    l_name: '会社名 *', l_website: 'ウェブサイト', l_country: '国', l_contact: '担当者', l_phone: '電話番号', l_employees: '従業員数', l_equipment: '使用機器', l_languages: '提供言語', l_experience: '経験', l_services: '追加サービス', l_content: 'コンテンツ／関連作品', l_portfolio: 'Portfolio / Works', l_trans_min: '翻訳料金（/分）($)', l_trans_word: '翻訳料金（/語）($)', l_dub_min: '吹き替え料金（/分）($)', l_notes: '備考', l_logo: 'ロゴ（任意）',
+    submit: 'パートナー登録する',
+    success: '✅ 企業情報を受け付けました！One Place Art Production チームがすぐにご連絡します。パートナー網へのご参加に感謝します！',
+    footer: '© One Place Art Production — 翻訳・ローカライズのパートナーネットワーク。All rights reserved.'
+  },
+  hi: {
+    brandSmall: 'आर्ट एंड मीडिया लोकलाइज़ेशन नेटवर्क',
+    cta: 'साझेदार बनें',
+    heroTitle: 'One Place Art Production से जुड़ें',
+    heroText: 'One Place Art Production की अनुवाद एवं लोकलाइज़ेशन नेटवर्क से जुड़कर अपने कंटेंट को वितरणकर्ताओं, डबिंग स्टूडियोज़ और विज़ुअल इफ़ेक्ट्स के साथ जोड़ें।',
+    heroBtn: 'साझेदार बनें',
+    sectionTitle: 'One Place Art Production के साथ साझेदार क्यों?',
+    sectionSub: 'एक सफल साझेदार अपने कंटेंट को नए वितरण और पहुँच के अवसर देता है।',
+    f1Title: 'प्रत्यक्ष वितरण', f1Desc: 'अपने कंटेंट को वैश्विक वितरण नेटवर्क से जोड़ें।',
+    f2Title: 'पेशेवर डबिंग', f2Desc: 'पेशेवर अनुवाद एवं लोकलाइज़ेशन।',
+    f3Title: 'AI कंटेंट', f3Desc: 'AI मॉडल्स और स्पीच प्लेटफॉर्म्स के लिए ऑडियो-विज़ुअल कंटेंट तैयार करें।',
+    f4Title: 'रॉयल्टी शेयरिंग', f4Desc: 'दश लाख+ दर्शकों तक पहुँच वाले रॉयल्टी शेयरिंग सहयोग।',
+    formTitle: 'पार्टनर प्रोफ़ाइल — कंपनी रजिस्ट्रेशन फॉर्म', formSub: 'अपने कंपनी के विवरण भरें और हम संपर्क करेंगे।',
+    l_name: 'कंपनी का नाम *', l_website: 'वेबसाइट', l_country: 'देश', l_contact: 'संपर्क व्यक्ति', l_phone: 'फ़ोन नंबर', l_employees: 'कर्मचारियों की संख्या', l_equipment: 'उपयोग किए जाने वाले उपकरण', l_languages: 'प्रदान की गई भाषाएँ', l_experience: 'अनुभव', l_services: 'अतिरिक्त सेवाएँ', l_content: 'कंटेंट / संबंधित कार्य', l_portfolio: 'Portfolio / Works', l_trans_min: 'अनुवाद दर प्रति मिनट ($)', l_trans_word: 'अनुवाद दर प्रति शब्द ($)', l_dub_min: 'डबिंग दर प्रति मिनट ($)', l_notes: 'टिप्पणियाँ', l_logo: 'कंपनी लोगो (वैकल्पिक)',
+    submit: 'पार्टनर के रूप में पंजीकरण करें',
+    success: '✅ आपके कंपनी के डेटा सफलतापूर्वक प्राप्त हो गए! One Place Art Production टीम जल्द ही आपसे संपर्क करेगी। अपने पार्टनर नेटवर्क में शामिल होने के लिए धन्यवाद!',
+    footer: '© One Place Art Production — अनुवाद एवं लोकलाइज़ेशन पार्टनर नेटवर्क. सर्वाधिकार सुरक्षित।'
+  },
+  es: {
+    brandSmall: 'Red de Producción y Localización de Arte y Medios',
+    cta: 'Conviértete en socio',
+    heroTitle: 'Únete a One Place Art Production',
+    heroText: 'Únete a la red de traducción y localización de One Place Art Production: conecta tu contenido con distribuidores, estudios de doblaje y efectos visuales de todo el mundo.',
+    heroBtn: 'Conviértete en socio',
+    sectionTitle: '¿Por qué ser socio de One Place Art Production?',
+    sectionSub: 'Un socio exitoso da a tu contenido nuevas oportunidades de distribución y alcance.',
+    f1Title: 'Distribución directa', f1Desc: 'Conecta tu contenido con una red global de distribuidores y entidades de licencia.',
+    f2Title: 'Doblaje profesional', f2Desc: 'Localización de audio profesional.',
+    f3Title: 'Contenido para IA', f3Desc: 'Prepara contenido audiovisual para modelos y plataformas de IA.',
+    f4Title: 'Rendimientos compartidos', f4Desc: 'Acuerdos con reparto de beneficios hasta millones de espectadores.',
+    formTitle: 'Perfil del Socio — Formulario de Registro de Empresa', formSub: 'Completa los datos de tu empresa y te contactaremos.',
+    l_name: 'Nombre de la empresa *', l_website: 'Sitio web', l_country: 'País', l_contact: 'Persona de contacto', l_phone: 'Número de teléfono', l_employees: 'Número de empleados', l_equipment: 'Tipos de equipos utilizados', l_languages: 'Idiomas ofrecidos', l_experience: 'Experiencia', l_services: 'Servicios adicionales', l_content: 'Contenido / Obras relacionadas', l_portfolio: 'Portfolio / Works', l_trans_min: 'Tarifa de traducción por minuto ($)', l_trans_word: 'Tarifa de traducción por palabra ($)', l_dub_min: 'Tarifa de doblaje por minuto ($)', l_notes: 'Notas', l_logo: 'Logotipo de la empresa (opcional)',
+    submit: 'Registrarse como socio',
+    success: '✅ ¡Los datos de tu empresa se recibieron correctamente! El equipo de One Place Art Production se pondrá en contacto pronto. ¡Gracias por unirte a nuestra red de socios!',
+    footer: '© One Place Art Production — Red de socios de traducción y localización. Todos los derechos reservados.'
+  },
+  tr: {
+    brandSmall: 'Sanat ve Medya Yerelleştirme Ağı',
+    cta: 'Ortak ol',
+    heroTitle: 'One Place Art Production a katılın',
+    heroText: 'One Place Art Production’ın çeviri ve yerelleştirme ağına katılın; içeriklerinizi dünya genelindeki dağıtımcılara, dublaj stüdyolarına ve VFX ekranlarına bağlayın.',
+    heroBtn: 'Ortak ol',
+    sectionTitle: 'Neden One Place Art Production ile ortak olmalısınız?',
+    sectionSub: 'Bir başarılı ortak, içeriğinize yeni dağıtım ve erişim fırsatları getirir.',
+    f1Title: 'Doğrudan dağıtım', f1Desc: 'İçeriğinizi küresel dağıtım ağıyla bağlayın.',
+    f2Title: 'Profesyonel dublaj', f2Desc: 'Profesyonel çeviri ve yerelleştirme.',
+    f3Title: 'AI içeriği', f3Desc: 'AI modelleri ve ses platformları için sesli-görsel içerik hazırlayın.',
+    f4Title: 'Gelir paylaşımı', f4Desc: 'Milyonlarca izleyiciye ulaşan gelir paylaşımı anlaşmaları.',
+    formTitle: 'Partner Profili — Kurumsal Kayıt Formu', formSub: 'Şirket bilgilerinizi doldurun, sizinle iletişki kurabiliriz.',
+    l_name: 'Şirket adı *', l_website: 'Web sitesi', l_country: 'Ülke', l_contact: 'İletişim kişisi', l_phone: 'Telefon numarası', l_employees: 'Çalışan sayısı', l_equipment: 'Kullanılan ekipmanlar', l_languages: 'Sunulan diller', l_experience: 'Deneyim', l_services: 'Ek hizmetler', l_content: 'İçerik / İlgili çalışmalar', l_portfolio: 'Portfolio / Works', l_trans_min: 'Çeviri başına dakika ($)', l_trans_word: 'Çeviri başına kelime ($)', l_dub_min: 'Dublaj başına dakika ($)', l_notes: 'Notlar', l_logo: 'Şirket logosu (opsiyonel)',
+    submit: 'Partner olarak kaydolun',
+    success: '✅ Şirket verileriniz başarıyla alındı! One Place Art Production ekibi yakında sizinle iletişime geçecek. Ortak ağımıza katıldığınız için teşekkürler!',
+    footer: '© One Place Art Production — Çeviri ve Yerelleştirme Ortak Ağı. Tüm hakları saklıdır.'
+  }
+};
+function setLang(lang){
+  localStorage.setItem('op_lang', lang);
+  document.documentElement.lang = lang;
+  document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+  const t = I18N[lang] || I18N.en;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    const v = t[k];
+    if (v !== undefined) { el.textContent = v; }
+  });
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-lang') === lang));
+}
+document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => setLang(b.getAttribute('data-lang'))));
+setLang(localStorage.getItem('op_lang') || 'en');
+</script>
+
+<script src="supabase-config.js"></script>
+<script>
 const PARTNERS_KEY = 'oneplace_partners';
 function getPartners(){ try { const raw = localStorage.getItem(PARTNERS_KEY); return raw ? JSON.parse(raw) : []; } catch(e) { return []; } }
+async function fetchPartnersFromSupabase(){
+  try {
+    const res = await fetch(SUPABASE_URL + '/rest/v1/' + SUPABASE_TABLE + '?apikey=' + SUPABASE_KEY + '&order=created_at.desc', {
+      headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY }
+    });
+    if(!res.ok) return null;
+    const data = await res.json();
+    return Array.isArray(data) ? data : null;
+  } catch(e) { return null; }
+}
+async function loadPartners(){
+  const local = getPartners();
+  const remote = await fetchPartnersFromSupabase();
+  const data = remote || local;
+  savePartners(data);
+  render();
+}
+function savePartners(list){ try { localStorage.setItem(PARTNERS_KEY, JSON.stringify(list)); } catch(e) {} }
 function savePartner(data){
   const partners = getPartners();
   const p = Object.assign({ id: 'p' + Date.now(), created_at: new Date().toISOString(), status: 'نشط' }, data);
   partners.push(p);
-  try { localStorage.setItem(PARTNERS_KEY, JSON.stringify(partners)); } catch(e) {}
+  savePartners(partners);
   return p;
 }
 async function savePartnerToSupabase(p){
@@ -173,7 +356,7 @@ async function savePartnerToSupabase(p){
 function handlePartnerSubmit(e){
   e.preventDefault();
   const data = {};
-  const fields = ['company_name','website','country','contact_name','phone','employees','equipment','languages','experience','services','content','trans_per_min','trans_per_word','dub_per_min','notes'];
+  const fields = ['company_name','website','country','contact_name','phone','employees','equipment','languages','experience','services','content','portfolio','trans_per_min','trans_per_word','dub_per_min','notes'];
   fields.forEach(function(k){
     const el = document.getElementById('pf-' + k);
     if(el) data[k] = el.value.trim();
@@ -186,7 +369,7 @@ function handlePartnerSubmit(e){
     savePartnerToSupabase(p);
     const succ = document.getElementById('partnerSuccess');
     succ.style.display = 'block';
-    succ.innerHTML = '<div class="success-box">✅ تم استلام بيانات شركتك بنجاح! سيقوم فريق One Place Art Production بالتواصل معكم قريباً. شكراً لمساهمتكم في شبكة الشركاء.</div>';
+    succ.innerHTML = '✅ Your company data has been received successfully! The One Place Art Production team will contact you soon. Thank you for joining our partner network!';
     const formEl = document.getElementById('partnerForm');
     if(formEl) formEl.reset();
     const img2 = document.getElementById('pf-image');
