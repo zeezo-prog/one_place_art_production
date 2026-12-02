@@ -3,212 +3,365 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>One Place Art Production — الشركاء المسجلون</title>
+<title>One Place Art Production — لوحة الشركاء</title>
 <style>
-:root{--primary:#0a3d62;--accent:#1e6fa8;--bg:#f0f6fc;--card:#fff;--text:#1a2a3a;--muted:#4a6a8a;--border:#d0e2f2;--success:#16a34a;--warning:#e6a817;--danger:#dc2626}
+:root{--primary:#0a3d62;--accent:#1e6fa8;--bg:#f0f6fc;--card:#fff;--text:#1a2a3a;--muted:#4a6a8a;--border:#d0e2f2;--danger:#dc2626;--success:#16a34a;--gold:#b45309}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+/* Login */
 .login-screen{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
-.login-box{background:#fff;padding:40px;border-radius:16px;box-shadow:0 10px 40px rgba(10,61,98,.15);text-align:center;max-width:400px;width:100%}
+.login-box{background:#fff;padding:40px;border-radius:16px;box-shadow:0 10px 40px rgba(10,61,98,.15);text-align:center;max-width:420px;width:100%}
 .logo-lg{width:70px;height:70px;background:linear-gradient(135deg,#0a3d62,#1e6fa8);border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:28px;margin:0 auto 20px}
-.login-box h1{color:var(--primary);font-size:22px;margin-bottom:6px}
-.login-box p{color:var(--muted);font-size:14px;margin-bottom:20px}
-.login-box input{width:100%;padding:12px 16px;border:2px solid var(--border);border-radius:10px;font-size:15px;margin-bottom:12px;font-family:inherit}
+.login-box h1{color:var(--primary);font-size:20px;margin-bottom:6px}
+.login-box p{color:var(--muted);font-size:13px;margin-bottom:20px}
+.login-box input{width:100%;padding:12px 16px;border:2px solid var(--border);border-radius:10px;font-size:14px;margin-bottom:10px;font-family:inherit}
 .login-box input:focus{outline:none;border-color:var(--accent)}
 .login-box button{width:100%;padding:12px;background:var(--primary);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
-.login-box button:hover{background:var(--accent)}
-.hint{font-size:11px;color:#94a3b8;margin-top:16px}
+.login-box button:disabled{opacity:.6;cursor:not-allowed}
+.login-err{color:var(--danger);font-size:13px;margin-top:10px;min-height:20px}
+/* App */
 .app{max-width:1400px;margin:0 auto;padding:20px}
 header{display:flex;align-items:center;justify-content:space-between;background:#fff;padding:16px 24px;border-radius:14px;box-shadow:0 2px 12px rgba(10,61,98,.06);margin-bottom:16px;border:1px solid var(--border);flex-wrap:wrap;gap:12px}
 .brand{display:flex;align-items:center;gap:12px}
 .logo-sm{width:44px;height:44px;background:linear-gradient(135deg,#0a3d62,#1e6fa8);border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:20px}
 .brand strong{display:block;color:var(--primary);font-size:17px}
 .brand small{color:var(--muted);font-size:12px}
-.user-info{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
-.btn-outline{background:#fff;border:1.5px solid var(--border);color:var(--primary);padding:8px 16px;border-radius:8px;font-size:13px;cursor:pointer;font-weight:600;font-family:inherit}
-.btn-primary{background:var(--primary);color:#fff;border:none;padding:9px 18px;border-radius:8px;font-size:13px;cursor:pointer;font-weight:600;font-family:inherit}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px}
-.stat{background:#fff;padding:16px;border-radius:12px;border:1px solid var(--border);text-align:center}
-.stat .num{font-size:26px;font-weight:800;color:var(--primary)}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.user-email{font-size:12px;color:var(--muted);direction:ltr;background:var(--bg);padding:6px 12px;border-radius:20px}
+.btn-outline{background:#fff;border:1.5px solid var(--border);color:var(--primary);padding:8px 16px;border-radius:8px;font-size:13px;cursor:pointer;font-weight:600;font-family:inherit;transition:.15s}
+.btn-outline:hover{background:var(--bg)}
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:#fff;padding:18px;border-radius:12px;border:1px solid var(--border);text-align:center;position:relative;overflow:hidden}
+.stat::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--primary),var(--accent))}
+.stat .num{font-size:28px;font-weight:800;color:var(--primary)}
 .stat .lbl{font-size:12px;color:var(--muted);margin-top:2px}
-.toolbar{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;background:#fff;padding:12px;border-radius:12px;border:1px solid var(--border)}
-.toolbar input,.toolbar select{flex:1;min-width:150px;padding:9px 14px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;background:#fff}
-.toolbar input:focus,.toolbar select:focus{outline:none;border-color:var(--accent)}
-.table-wrap{background:#fff;border-radius:12px;border:1px solid var(--border);overflow:hidden}
-table{width:100%;border-collapse:collapse;font-size:13px;min-width:1000px}
-thead{background:var(--primary);color:#fff}
-thead th{padding:12px 10px;text-align:right;font-weight:600;font-size:12.5px;white-space:nowrap}
-tbody td{padding:10px;border-bottom:1px solid #eef4fa;vertical-align:top}
-tbody tr:hover{background:#f7fbfe}
-tbody tr:last-child td{border-bottom:none}
-.name-cell{font-weight:700;color:var(--primary)}
-.cat-badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:600;white-space:nowrap}
-.cat-distributor{background:#fef3c7;color:#92400e}
-.cat-production{background:#dbeafe;color:#1e40af}
-.cat-ai-data{background:#e0e7ff;color:#4338ca}
-.cat-localization{background:#dcfce7;color:#166534}
-.cat-platform{background:#fce7f3;color:#9f1239}
-.cat-youtube{background:#ede9fe;color:#5b21b6}
-.cat-partner{background:#d1fae5;color:#065f46}
-.cat-competitor{background:#fee2e2;color:#991b1b}
-.prio-A{background:#fee2e2;color:#991b1b;font-weight:800}
-.prio-B{background:#fef3c7;color:#92400e}
-.prio-C{background:#e5e7eb;color:#374151}
-.status-badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:700}
-.status-not_contacted{background:#fef3c7;color:#92400e}
-.status-contacted{background:#d1fae5;color:#065f46}
-.status-excluded{background:#f3f4f6;color:#6b7280}
-.email-txt{font-family:'Courier New',monospace;font-size:11.5px;direction:ltr;display:inline-block;color:var(--accent);word-break:break-all}
-.actions{display:flex;gap:5px;flex-wrap:wrap}
-.act-btn{padding:5px 9px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;border:none;font-family:inherit;white-space:nowrap}
-.act-edit{background:#dbeafe;color:#1e40af}
-.act-del{background:#fee2e2;color:#991b1b}
-.act-btn:hover{opacity:.8}
-.empty{text-align:center;padding:40px;color:var(--muted);font-size:14px}
-.modal{display:none;position:fixed;inset:0;background:rgba(10,61,98,.6);z-index:100;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+/* Filters */
+.filters{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;background:#fff;padding:12px;border-radius:12px;border:1px solid var(--border)}
+.filters input,.filters select{flex:1;min-width:150px;padding:9px 14px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;background:#fff;color:var(--text)}
+.filters input:focus,.filters select:focus{outline:none;border-color:var(--accent)}
+/* Grid of cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.pcard{background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px;transition:.2s;cursor:pointer;position:relative;overflow:hidden}
+.pcard:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(10,61,98,.12);border-color:var(--accent)}
+.pc-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.pc-logo{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,#e0eef9,#c7e0f5);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--primary);font-size:20px;flex-shrink:0;overflow:hidden}
+.pc-logo img{width:100%;height:100%;object-fit:cover}
+.pc-title h3{font-size:15px;color:var(--primary);margin-bottom:2px;line-height:1.3}
+.pc-sub{font-size:12px;color:var(--muted)}
+.pc-meta{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted);margin-bottom:10px}
+.pc-meta span{display:flex;align-items:center;gap:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.tag{background:var(--bg);color:var(--primary);padding:2px 8px;border-radius:10px;font-size:10.5px;font-weight:600;border:1px solid var(--border)}
+.pc-footer{display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px dashed var(--border);font-size:11px;color:var(--muted)}
+.src-badge{padding:2px 8px;border-radius:8px;font-size:10px;font-weight:700}
+.src-self{background:#dcfce7;color:#166534}
+.src-crm{background:#dbeafe;color:#1e40af}
+/* Empty */
+.empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--muted);font-size:14px;background:#fff;border-radius:14px;border:1px dashed var(--border)}
+/* Detail modal */
+.modal{display:none;position:fixed;inset:0;background:rgba(10,61,98,.7);z-index:100;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
 .modal.open{display:flex}
-.modal-content{background:#fff;border-radius:16px;padding:28px;max-width:650px;width:100%;max-height:90vh;overflow-y:auto;position:relative}
-.modal-content h2{color:var(--primary);font-size:19px;margin-bottom:18px;border-bottom:2px solid var(--border);padding-bottom:12px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.form-grid .full{grid-column:1/-1}
-.form-grid label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}
-.form-grid input,.form-grid select,.form-grid textarea{width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;background:#fff}
-.form-grid textarea{resize:vertical;min-height:60px}
-.form-grid input:focus,.form-grid select:focus,.form-grid textarea:focus{outline:none;border-color:var(--accent)}
-.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:20px;padding-top:16px;border-top:1px solid var(--border);flex-wrap:wrap}
+.modal-content{background:#fff;border-radius:16px;padding:0;max-width:720px;width:100%;max-height:92vh;overflow-y:auto;position:relative}
+.mc-header{background:linear-gradient(135deg,#0a3d62,#1e6fa8);color:#fff;padding:24px;display:flex;gap:16px;align-items:center;position:relative}
+.mc-logo{width:64px;height:64px;border-radius:14px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:24px;flex-shrink:0;overflow:hidden}
+.mc-logo img{width:100%;height:100%;object-fit:cover}
+.mc-head-title h2{font-size:20px;margin-bottom:4px}
+.mc-head-title .sub{opacity:.85;font-size:13px}
+.mc-close{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.2);border:none;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:18px;font-weight:700;font-family:inherit}
+.mc-close:hover{background:rgba(255,255,255,.35)}
+.mc-body{padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mc-row{display:flex;flex-direction:column;gap:2px}
+.mc-row.full{grid-column:1/-1}
+.mc-row label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.mc-row .val{font-size:13.5px;color:var(--text);word-break:break-word}
+.mc-row .val.empty-val{color:#cbd5e1;font-style:italic}
+.mc-actions{padding:16px 24px;border-top:1px solid var(--border);display:flex;gap:8px;justify-content:flex-end}
+.btn-danger{background:var(--danger);color:#fff;border:none;padding:10px 20px;border-radius:8px;font-size:13px;cursor:pointer;font-weight:600;font-family:inherit}
+.btn-danger:hover{background:#b91c1c}
+/* Status banner */
+.status-banner{padding:10px 16px;border-radius:10px;margin-bottom:14px;font-size:13px;font-weight:600;display:none}
+.status-banner.info{background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe}
+.status-banner.error{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
+.status-banner.success{background:#f0fdf4;color:#166534;border:1px solid #bbf7d0}
 @media(max-width:768px){
   .app{padding:10px}
-  .form-grid{grid-template-columns:1fr}
-  .table-wrap{overflow-x:auto}
-  table{min-width:1000px}
-  .toolbar{flex-direction:column}
-  .toolbar input,.toolbar select,.toolbar button{width:100%}
+  .filters{flex-direction:column}
+  .filters input,.filters select{width:100%}
+  .mc-body{grid-template-columns:1fr}
+  .header-actions{width:100%}
 }
 </style>
 </head>
 <body>
 
+<!-- Login -->
 <div id="loginScreen" class="login-screen">
   <div class="login-box">
     <div class="logo-lg">OP</div>
-    <h1>One Place Art Production — الشركاء</h1>
-    <p>قائمة الشركاء المسجلين — فريق التواصل</p>
-    <input type="password" id="passwordInput" placeholder="كلمة المرور" onkeydown="if(event.key==='Enter')handleLogin()">
-    <button onclick="handleLogin()">دخول</button>
+    <h1>لوحة الشركاء — One Place</h1>
+    <p>سجّل الدخول بحساب فريق التواصل</p>
+    <form id="loginForm">
+      <input type="email" id="loginEmail" placeholder="البريد الإلكتروني" required autocomplete="username">
+      <input type="password" id="loginPassword" placeholder="كلمة المرور" required autocomplete="current-password">
+      <button type="submit" id="loginBtn">دخول</button>
+    </form>
+    <div class="login-err" id="loginErr"></div>
   </div>
 </div>
 
+<!-- App -->
 <div id="app" class="app" style="display:none">
   <header>
     <div class="brand">
       <div class="logo-sm">OP</div>
       <div>
-        <strong>One Place Art Production — الشركاء المسجلون</strong>
-        <small>قائمة الشركات الشريكة المسجلة</small>
+        <strong>لوحة الشركاء</strong>
+        <small>الشركات المسجلة عبر Become a Partner</small>
       </div>
     </div>
-    <div class="user-info">
-      <button onclick="logout()" class="btn-outline">خروج</button>
+    <div class="header-actions">
+      <span class="user-email" id="userEmail">—</span>
+      <button class="btn-outline" onclick="loadPartners()">🔄 تحديث</button>
+      <button class="btn-outline" onclick="exportCSV()">⬇ CSV</button>
+      <button class="btn-outline" onclick="handleLogout()">خروج</button>
     </div>
   </header>
 
+  <div id="statusBanner" class="status-banner"></div>
   <div class="stats" id="stats"></div>
 
-  <div class="toolbar">
-    <input type="search" id="searchBox" placeholder="🔍 بحث..." oninput="render()">
-    <button class="btn-outline" onclick="exportCSV()">⬇ CSV</button>
+  <div class="filters">
+    <input type="search" id="searchBox" placeholder="🔍 بحث بالاسم، الدولة، اللغات، الهاتف..." oninput="render()">
+    <select id="countryFilter" onchange="render()"><option value="">كل الدول</option></select>
+    <select id="sourceFilter" onchange="render()">
+      <option value="">كل المصادر</option>
+      <option value="become_partner">سجل بنفسه</option>
+      <option value="crm_import">أضافه الفريق</option>
+    </select>
   </div>
 
-  <div class="table-wrap" id="tableContainer"></div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<!-- Detail Modal -->
+<div id="detailModal" class="modal" onclick="if(event.target===this)closeDetail()">
+  <div class="modal-content">
+    <div class="mc-header">
+      <button class="mc-close" onclick="closeDetail()">×</button>
+      <div class="mc-logo" id="d-logo">OP</div>
+      <div class="mc-head-title">
+        <h2 id="d-name">—</h2>
+        <div class="sub" id="d-sub">—</div>
+      </div>
+    </div>
+    <div class="mc-body" id="d-body"></div>
+    <div class="mc-actions">
+      <button class="btn-outline" onclick="closeDetail()">إغلاق</button>
+      <button class="btn-danger" id="d-delete">حذف الشريك</button>
+    </div>
+  </div>
 </div>
 
 <script src="supabase-config.js"></script>
 <script>
-const PARTNERS_KEY = 'oneplace_partners';
-function getPartners(){ try { const raw = localStorage.getItem(PARTNERS_KEY); return raw ? JSON.parse(raw) : []; } catch(e) { return []; } }
-function savePartners(list){ try { localStorage.setItem(PARTNERS_KEY, JSON.stringify(list)); } catch(e) {} }
+let _partners = [];
+let _currentPartner = null;
 
-function handleLogin() {
-  const pass = document.getElementById('passwordInput').value;
-  if (pass === 'oneplace2026' || pass === 'admin') {
-    document.getElementById('loginScreen').style.display = 'none';
-    document.getElementById('app').style.display = 'block';
-    loadPartners(); render();
-  } else { alert('كلمة المرور غير صحيحة'); }
+function esc(s){ return (s||'').toString().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function setStatus(text, type){
+  const b = document.getElementById('statusBanner');
+  if (!text) { b.style.display='none'; return; }
+  b.className = 'status-banner ' + (type || 'info');
+  b.textContent = text;
+  b.style.display = 'block';
+  setTimeout(() => { if (b.textContent === text) b.style.display = 'none'; }, 4000);
 }
-function logout() { document.getElementById('app').style.display = 'none'; document.getElementById('loginScreen').style.display = 'flex'; document.getElementById('passwordInput').value = ''; }
 
-function esc(s) { return (s||'').toString().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+// ===== Auth flow =====
+async function checkSessionOnLoad(){
+  const s = await ensureSession();
+  if (s && s.user) {
+    showApp(s.user.email);
+  } else {
+    showLogin();
+  }
+}
+function showApp(email){
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  document.getElementById('userEmail').textContent = email || '—';
+  loadPartners();
+}
+function showLogin(){
+  document.getElementById('loginScreen').style.display = 'flex';
+  document.getElementById('app').style.display = 'none';
+}
 
-function getFiltered() {
-  const q = (document.getElementById('searchBox') ? document.getElementById('searchBox').value : '').toLowerCase().trim();
-  return getPartners().filter(c => {
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass = document.getElementById('loginPassword').value;
+  const btn = document.getElementById('loginBtn');
+  const err = document.getElementById('loginErr');
+  btn.disabled = true; btn.textContent = 'جارٍ الدخول...'; err.textContent = '';
+  const res = await sbSignIn(email, pass);
+  btn.disabled = false; btn.textContent = 'دخول';
+  if (!res.ok) { err.textContent = '❌ ' + (res.error || 'فشل الدخول'); return; }
+  showApp(res.session.user.email);
+});
+
+async function handleLogout(){
+  await sbSignOut();
+  _partners = [];
+  showLogin();
+  document.getElementById('loginPassword').value = '';
+}
+
+// ===== Load =====
+async function loadPartners(){
+  setStatus('جارٍ التحميل...', 'info');
+  const res = await sbSelect();
+  if (!res.ok) {
+    setStatus('⚠️ تعذّر التحميل (HTTP ' + res.status + '). تحقق من الجلسة أو الاتصال.', 'error');
+    _partners = [];
+    render();
+    return;
+  }
+  _partners = res.data || [];
+  setStatus('تم تحميل ' + _partners.length + ' شريك.', 'success');
+  buildCountryFilter();
+  render();
+}
+
+function buildCountryFilter(){
+  const sel = document.getElementById('countryFilter');
+  const cur = sel.value;
+  const countries = [...new Set(_partners.map(p => p.country).filter(Boolean))].sort();
+  sel.innerHTML = '<option value="">كل الدول</option>' +
+    countries.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+  if (countries.includes(cur)) sel.value = cur;
+}
+
+// ===== Render =====
+function getFiltered(){
+  const q = (document.getElementById('searchBox').value || '').toLowerCase().trim();
+  const country = document.getElementById('countryFilter').value;
+  const source = document.getElementById('sourceFilter').value;
+  return _partners.filter(p => {
+    if (country && p.country !== country) return false;
+    if (source && (p.source || 'become_partner') !== source) return false;
     if (q) {
-      const hay = [c.company_name, c.country, c.website, c.contact_name, c.phone, c.languages, c.experience, c.services, c.content, c.notes].join(' ').toLowerCase();
+      const hay = [p.company_name,p.country,p.website,p.contact_name,p.phone,p.languages,p.experience,p.services,p.content,p.notes].join(' ').toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
   });
 }
 
-function render() {
+function render(){
   const list = getFiltered();
-  const all = getPartners();
-  document.getElementById('statTotal').textContent = all.length;
+  const total = _partners.length;
+  const thisMonth = _partners.filter(p => (p.created_at||'').slice(0,7) === new Date().toISOString().slice(0,7)).length;
+  const withLogo = _partners.filter(p => p.image_url).length;
+  const countries = new Set(_partners.map(p => p.country).filter(Boolean)).size;
 
-  const active = all.filter(c => (c.status || 'نشط') === 'نشط').length;
-  const statsEl = document.getElementById('stats');
-  statsEl.innerHTML = `
-    <div class="stat"><div class="num">${all.length}</div><div class="lbl">إجمالي الشركاء المسجلين</div></div>
-    <div class="stat"><div class="num" style="color:#16a34a">${active}</div><div class="lbl">الشركاء النشطون</div></div>
-    <div class="stat"><div class="num">${list.length}</div><div class="lbl">الظاهر حالياً</div></div>
+  document.getElementById('stats').innerHTML = `
+    <div class="stat"><div class="num">${total}</div><div class="lbl">إجمالي الشركاء</div></div>
+    <div class="stat"><div class="num">${thisMonth}</div><div class="lbl">هذا الشهر</div></div>
+    <div class="stat"><div class="num">${withLogo}</div><div class="lbl">مع شعار</div></div>
+    <div class="stat"><div class="num">${countries}</div><div class="lbl">دولة</div></div>
   `;
 
-  const tbody = list.map(c => `
-    <tr>
-      <td class="name-cell">${esc(c.company_name)}</td>
-      <td>${c.website ? `<a href="${esc(c.website)}" target="_blank" style="color:var(--accent);font-size:12px">${esc(c.website)}</a>` : '—'}</td>
-      <td>${esc(c.country)}</td>
-      <td>${esc(c.contact_name)}</td>
-      <td>${c.phone ? `<span style="font-size:12px">${esc(c.phone)}</span>` : '—'}</td>
-      <td>${c.employees || '—'}</td>
-      <td>${c.equipment || '—'}</td>
-      <td>${c.languages || '—'}</td>
-      <td>${c.experience || '—'}</td>
-      <td>${c.services || '—'}</td>
-      <td>${c.content || '—'}</td>
-      <td style="font-size:12px">${c.trans_per_min ? esc(c.trans_per_min) + ' $/دقيقة' : '—'} | ${c.trans_per_word ? esc(c.trans_per_word) + ' $/كلمة' : '—'} | ${c.dub_per_min ? esc(c.dub_per_min) + ' $/دقيقة' : '—'}</td>
-      <td style="font-size:12px">${c.created_at ? c.created_at.slice(0,10) : '—'}</td>
-      <td>
-        <div class="actions">
-          <button class="act-btn act-del" onclick="deletePartner('${esc(c.id)}')">حذف</button>
+  if (list.length === 0) {
+    document.getElementById('grid').innerHTML = '<div class="empty">لا يوجد شركاء مطابقون</div>';
+    return;
+  }
+
+  document.getElementById('grid').innerHTML = list.map(p => {
+    const initial = (p.company_name||'?').trim().charAt(0).toUpperCase();
+    const src = p.source || 'become_partner';
+    const srcLabel = src === 'crm_import' ? 'أضافه الفريق' : 'سجل بنفسه';
+    const srcClass = src === 'crm_import' ? 'src-crm' : 'src-self';
+    const tags = [p.languages, p.experience].filter(Boolean)
+      .map(t => `<span class="tag">${esc(t)}</span>`).join('');
+    return `
+      <div class="pcard" onclick="openDetail('${esc(p.id)}')">
+        <div class="pc-head">
+          <div class="pc-logo">${p.image_url ? `<img src="${esc(p.image_url)}" alt="">` : initial}</div>
+          <div class="pc-title">
+            <h3>${esc(p.company_name)}</h3>
+            <div class="pc-sub">${esc(p.country || '—')}</div>
+          </div>
         </div>
-      </td>
-    </tr>
-  `).join('');
-  document.getElementById('tableContainer').innerHTML = `
-    <table>
-      <thead><tr>
-        <th>الشركة</th><th>الموقع</th><th>الدولة</th><th>جهة الاتصال</th><th>الهاتف</th><th>الموظفون</th><th>الأجهزة</th><th>اللغات</th><th>الخبرة</th><th>الخدمات</th><th>المحتوى</th><th>الترجمة/الدبلجة</th><th>تاريخ التسجيل</th><th>إجراءات</th>
-      </tr></thead>
-      <tbody>${tbody || '<tr><td colspan="14" class="empty">لا توجد شركاء مسجلون</td></tr>'}</tbody>
-    </table>
-  `;
+        <div class="pc-meta">
+          ${p.contact_name ? `<span>👤 ${esc(p.contact_name)}</span>` : ''}
+          ${p.phone ? `<span>📞 ${esc(p.phone)}</span>` : ''}
+          ${p.website ? `<span>🌐 ${esc(p.website)}</span>` : ''}
+        </div>
+        ${tags ? `<div class="pc-tags">${tags}</div>` : ''}
+        <div class="pc-footer">
+          <span class="src-badge ${srcClass}">${srcLabel}</span>
+          <span>${p.created_at ? p.created_at.slice(0,10) : '—'}</span>
+        </div>
+      </div>
+    `;
+  }).join('');
 }
 
-function deletePartner(id) {
-  const list = getPartners();
-  const p = list.find(x => x.id === id);
+// ===== Detail Modal =====
+function openDetail(id){
+  const p = _partners.find(x => x.id === id);
   if (!p) return;
-  if (!confirm('حذف شركة: ' + (p.company_name || '') + '؟')) return;
-  savePartners(list.filter(x => x.id !== id));
-  render();
+  _currentPartner = p;
+  const initial = (p.company_name||'?').trim().charAt(0).toUpperCase();
+  document.getElementById('d-logo').innerHTML = p.image_url ? `<img src="${esc(p.image_url)}" alt="">` : initial;
+  document.getElementById('d-name').textContent = p.company_name || '—';
+  document.getElementById('d-sub').textContent = [p.country, p.source === 'crm_import' ? 'أضافه الفريق' : 'سجل بنفسه'].filter(Boolean).join(' • ');
+
+  const rows = [
+    ['جهة الاتصال', p.contact_name],
+    ['الهاتف', p.phone],
+    ['الموقع', p.website],
+    ['الموظفون', p.employees],
+    ['الأجهزة', p.equipment],
+    ['اللغات', p.languages],
+    ['الخبرة', p.experience],
+    ['الخدمات', p.services],
+    ['المحتوى', p.content],
+    ['Portfolio', p.portfolio],
+    ['سعر الترجمة/دقيقة', p.trans_per_min ? p.trans_per_min + ' $' : ''],
+    ['سعر الترجمة/كلمة', p.trans_per_word ? p.trans_per_word + ' $' : ''],
+    ['سعر الدبلجة/دقيقة', p.dub_per_min ? p.dub_per_min + ' $' : ''],
+    ['تاريخ التسجيل', p.created_at ? p.created_at.slice(0,10) : ''],
+  ];
+  const fullRows = [['ملاحظات', p.notes]];
+  document.getElementById('d-body').innerHTML =
+    rows.map(([l,v]) => `<div class="mc-row"><label>${l}</label><div class="val ${v?'':'empty-val'}">${v ? esc(v) : '—'}</div></div>`).join('') +
+    fullRows.map(([l,v]) => `<div class="mc-row full"><label>${l}</label><div class="val ${v?'':'empty-val'}">${v ? esc(v) : '—'}</div></div>`).join('');
+
+  document.getElementById('d-delete').onclick = () => deletePartner(p.id, p.company_name);
+  document.getElementById('detailModal').classList.add('open');
+}
+function closeDetail(){
+  document.getElementById('detailModal').classList.remove('open');
+  _currentPartner = null;
 }
 
-function exportCSV() {
-  const cols = ['company_name','website','country','contact_name','phone','employees','equipment','languages','experience','services','content','trans_per_min','trans_per_word','dub_per_min','notes'];
-  const headers = ['الشركة','الموقع','الدولة','جهة الاتصال','الهاتف','الموظفون','الأجهزة','اللغات','الخبرة','الخدمات','المحتوى','سعر الترجمة د/ق','سعر الترجمة كلمة','سعر الدبلجة د/ق','ملاحظات'];
-  const rows = getPartners().map(c => cols.map(k => `"${(c[k]||'').toString().replace(/"/g,'""')}"`).join(','));
+async function deletePartner(id, name){
+  if (!confirm('حذف "' + (name||'') + '" نهائياً؟')) return;
+  const res = await sbDelete(id);
+  if (!res.ok) { alert('تعذّر الحذف: HTTP ' + res.status + '\n' + (res.error||'')); return; }
+  closeDetail();
+  await loadPartners();
+  setStatus('تم حذف الشريك.', 'success');
+}
+
+// ===== Export =====
+function exportCSV(){
+  const cols = ['company_name','country','contact_name','phone','website','employees','languages','experience','services','content','portfolio','trans_per_min','trans_per_word','dub_per_min','notes','source','created_at'];
+  const headers = ['الشركة','الدولة','جهة الاتصال','الهاتف','الموقع','الموظفون','اللغات','الخبرة','الخدمات','المحتوى','Portfolio','سعر الترجمة/د','سعر الترجمة/ك','سعر الدبلجة/د','ملاحظات','المصدر','تاريخ التسجيل'];
+  const rows = _partners.map(p => cols.map(k => `"${(p[k]||'').toString().replace(/"/g,'""')}"`).join(','));
   const csv = '\uFEFF' + headers.join(',') + '\n' + rows.join('\n');
   const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
   const a = document.createElement('a');
@@ -217,26 +370,8 @@ function exportCSV() {
   a.click();
 }
 
-async function fetchPartnersFromSupabase(){
-  try {
-    const res = await fetch(SUPABASE_URL + '/rest/v1/' + SUPABASE_TABLE + '?apikey=' + SUPABASE_KEY + '&order=created_at.desc', {
-      headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY }
-    });
-    if(!res.ok) return null;
-    const data = await res.json();
-    return Array.isArray(data) ? data : null;
-  } catch(e) { return null; }
-}
-async function loadPartners(){
-  const local = getPartners();
-  const remote = await fetchPartnersFromSupabase();
-  const data = remote || local;
-  savePartners(data);
-  render();
-}
-
-// Init
+// ===== Init =====
+checkSessionOnLoad();
 </script>
-
 </body>
 </html>
