@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>One Place Art Production — إدارة العملاء المحتلمين</title>
+<title>One Place Art Production — إدارة العملاء المحتملين</title>
 <style>
 :root{--primary:#0a3d62;--accent:#1e6fa8;--bg:#f0f6fc;--muted:#4a6a8a;--border:#d0e2f2}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -14,7 +14,10 @@ body{font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:#1a2a3a
 .login-box h1{color:var(--primary);font-size:22px;margin-bottom:6px}
 .login-box p{color:var(--muted);font-size:14px;margin-bottom:20px}
 .login-box input{width:100%;padding:12px;border:2px solid var(--border);border-radius:10px;font-size:15px;margin-bottom:12px;font-family:inherit}
+.login-box input:focus{outline:none;border-color:var(--accent)}
 .login-box button{width:100%;padding:12px;background:var(--primary);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+.login-box button:disabled{opacity:.6;cursor:not-allowed}
+.login-err{color:#dc2626;font-size:13px;margin-top:10px;min-height:20px}
 .app{max-width:1400px;margin:0 auto;padding:20px;display:none}
 header{display:flex;align-items:center;justify-content:space-between;background:#fff;padding:16px 24px;border-radius:14px;box-shadow:0 2px 12px rgba(10,61,98,.06);margin-bottom:16px;border:1px solid var(--border);flex-wrap:wrap;gap:12px}
 .brand{display:flex;align-items:center;gap:12px}
@@ -24,6 +27,7 @@ header{display:flex;align-items:center;justify-content:space-between;background:
 .user-info{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
 .btn-outline{background:#fff;border:1.5px solid var(--border);color:var(--primary);padding:8px 16px;border-radius:8px;font-size:13px;cursor:pointer;font-weight:600;font-family:inherit}
 .btn-primary{background:var(--primary);color:#fff;border:none;padding:9px 18px;border-radius:8px;font-size:13px;cursor:pointer;font-weight:600;font-family:inherit}
+.btn-primary:disabled{opacity:.6;cursor:not-allowed}
 .total-banner{background:linear-gradient(135deg,#0a3d62,#1e6fa8);color:#fff;padding:16px 24px;border-radius:12px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
 .total-banner .big{font-size:36px;font-weight:800}
 .total-banner .lbl{font-size:14px;opacity:.9}
@@ -56,13 +60,17 @@ tbody tr:hover{background:#f7fbfe}
 .prio-C{background:#e5e7eb;color:#374151}
 .status-badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:700}
 .status-not_contacted{background:#fef3c7;color:#92400e}
+.status-in_progress{background:#dbeafe;color:#1e40af}
 .status-contacted{background:#d1fae5;color:#065f46}
+.status-partner_added{background:#fef3c7;color:#b45309}
 .status-excluded{background:#f3f4f6;color:#6b7280}
 .email-txt{font-family:'Courier New',monospace;font-size:11.5px;direction:ltr;display:inline-block;color:var(--accent);word-break:break-all}
 .actions{display:flex;gap:5px;flex-wrap:wrap}
 .act-btn{padding:5px 9px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;border:none;font-family:inherit;white-space:nowrap}
 .act-edit{background:#dbeafe;color:#1e40af}
-.act-toggle{background:#d1fae5;color:#065f46}
+.act-start{background:#dbeafe;color:#1e40af}
+.act-finish{background:#d1fae5;color:#065f46}
+.act-transfer{background:#fef3c7;color:#b45309}
 .act-del{background:#fee2e2;color:#991b1b}
 .empty{text-align:center;padding:40px;color:var(--muted);font-size:14px}
 .modal{display:none;position:fixed;inset:0;background:rgba(10,61,98,.6);z-index:100;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
@@ -84,9 +92,11 @@ tbody tr:hover{background:#f7fbfe}
   <div class="login-box">
     <div class="logo-lg">OP</div>
     <h1>One Place Art Production</h1>
-    <p>إدارة العملاء المحتملين — One Place Art Production</p>
-    <input type="password" id="passwordInput" placeholder="كلمة المرور" onkeydown="if(event.key==='Enter')handleLogin()">
-    <button onclick="handleLogin()">دخول</button>
+    <p>إدارة العملاء المحتملين — فريق التواصل</p>
+    <input type="email" id="emailInput" placeholder="البريد الإلكتروني" autocomplete="username">
+    <input type="password" id="passwordInput" placeholder="كلمة المرور" onkeydown="if(event.key==='Enter')handleLogin()" autocomplete="current-password">
+    <button id="loginBtn" onclick="handleLogin()">دخول</button>
+    <div class="login-err" id="loginErr"></div>
   </div>
 </div>
 
@@ -129,6 +139,7 @@ tbody tr:hover{background:#f7fbfe}
 
   <div class="table-wrap" id="tableContainer"></div>
 
+  <!-- Edit/Add Modal -->
   <div id="modal" class="modal" onclick="if(event.target===this)closeModal()">
     <div class="modal-content">
       <h2 id="modalTitle">إضافة شركة</h2>
@@ -160,7 +171,13 @@ tbody tr:hover{background:#f7fbfe}
           <div class="full"><label>الأعمال/المحتوى</label><input type="text" id="f-works"></div>
           <div class="full"><label>ملاحظات</label><textarea id="f-notes"></textarea></div>
           <div><label>الحالة</label>
-            <select id="f-status"><option value="not_contacted">لم يتم التواصل</option><option value="contacted">تم التواصل</option><option value="excluded">مستبعد</option></select>
+            <select id="f-status">
+              <option value="not_contacted">لم يتم التواصل</option>
+              <option value="in_progress">قيد الانتظار</option>
+              <option value="contacted">تم التواصل</option>
+              <option value="partner_added">شريك مسجل</option>
+              <option value="excluded">مستبعد</option>
+            </select>
           </div>
           <div><label>المسؤول</label>
             <select id="f-assigned_to"><option value="">—</option><option>فريق التواصل</option><option>عضو 1</option><option>عضو 2</option><option>عضو 3</option></select>
@@ -175,11 +192,52 @@ tbody tr:hover{background:#f7fbfe}
       </form>
     </div>
   </div>
+
+  <!-- Transfer Modal -->
+  <div id="transferModal" class="modal" onclick="if(event.target===this)closeTransferModal()">
+    <div class="modal-content">
+      <h2>نقل إلى صفحة الشركاء</h2>
+      <p style="color:var(--muted);font-size:13px;margin-bottom:14px">
+        سيتم إنشاء سجل شريك جديد. عبّئ الحقول الناقصة (الأسعار واللغات والخدمات).
+      </p>
+      <form id="transferForm" onsubmit="handleTransfer(event)">
+        <input type="hidden" id="t-crmId">
+        <div class="form-grid">
+          <div class="full"><label>اسم الشركة *</label><input id="t-company_name" required></div>
+          <div><label>الدولة</label><input id="t-country"></div>
+          <div><label>جهة الاتصال</label><input id="t-contact_name"></div>
+          <div><label>الهاتف</label><input id="t-phone"></div>
+          <div><label>الموقع</label><input id="t-website"></div>
+          <div><label>عدد الموظفين</label><input id="t-employees" type="number" min="0"></div>
+          <div><label>اللغات</label><input id="t-languages"></div>
+          <div><label>الخبرة</label><input id="t-experience"></div>
+          <div><label>الخدمات</label><input id="t-services"></div>
+          <div><label>المحتوى/الأعمال</label><input id="t-content"></div>
+          <div><label>Portfolio</label><input id="t-portfolio"></div>
+          <div><label>سعر الترجمة/دقيقة ($)</label><input id="t-trans_per_min" type="number" step="0.01" min="0"></div>
+          <div><label>سعر الترجمة/كلمة ($)</label><input id="t-trans_per_word" type="number" step="0.01" min="0"></div>
+          <div><label>سعر الدبلجة/دقيقة ($)</label><input id="t-dub_per_min" type="number" step="0.01" min="0"></div>
+          <div class="full"><label>ملاحظات</label><textarea id="t-notes"></textarea></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" onclick="closeTransferModal()">إلغاء</button>
+          <button type="submit" class="btn-primary" id="t-submit">حفظ كشريك</button>
+        </div>
+      </form>
+    </div>
+  </div>
 </div>
 
+<script src="supabase-config.js"></script>
 <script>
 const CAT_LABELS = {distributor:'موزع دولي', production:'شركة إنتاج', 'ai-data':'بيانات AI', localization:'توطين ودبلجة', youtube:'قناة يوتيوب', platform:'منصة/مورد', competitor:'منافس'};
-const STATUS_LABELS = {not_contacted:'لم يتم التواصل', contacted:'تم التواصل', excluded:'مستبعد'};
+const STATUS_LABELS = {
+  not_contacted: 'لم يتم التواصل',
+  in_progress:   'قيد الانتظار',
+  contacted:     'تم التواصل',
+  partner_added: 'شريك مسجل',
+  excluded:      'مستبعد'
+};
 const CAT_MAP = {d:'distributor', p:'production', a:'ai-data', l:'localization', y:'youtube', pl:'platform', c:'competitor'};
 const STATUS_MAP = {n:'not_contacted', c:'contacted', x:'excluded'};
 
@@ -363,7 +421,7 @@ const D = [
 ];
 
 const SEED = D.map((r,i) => ({
-  id: 'c'+i,
+  id: 'seed'+i,
   name: r[0], category: CAT_MAP[r[1]]||r[1], country: r[2]||'',
   email: r[3]||'', phone: r[4]||'', website: r[5]||'', linkedin: '', address: '',
   contact_name: r[6]||'', works: r[7]||'', priority: r[8]||'C', notes: r[9]||'',
@@ -371,39 +429,62 @@ const SEED = D.map((r,i) => ({
   assigned_to: '', contact_date: '', contact_notes: ''
 }));
 
-console.log('📊 SEED loaded:', SEED.length, 'companies');
-
-const STORAGE_KEY = 'oneplace_crm_v6';
 let companies = [];
 let currentTab = 'all';
 let editingId = null;
+let _seeding = false;
 
-function loadData() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) { companies = JSON.parse(raw); console.log('📂 Loaded from localStorage:', companies.length); }
-    else { companies = JSON.parse(JSON.stringify(SEED)); saveData(); console.log('💾 Init from SEED:', companies.length); }
-  } catch(e) { companies = JSON.parse(JSON.stringify(SEED)); saveData(); console.error(e); }
+async function loadFromCloud(){
+  const res = await crmSelectAll();
+  if (!res.ok){
+    alert('تعذّر التحميل (HTTP ' + res.status + ').\n' + (res.error||''));
+    companies = [];
+    render();
+    return;
+  }
+  companies = res.data || [];
+  if (companies.length === 0 && !_seeding){
+    _seeding = true;
+    if (confirm('جدول CRM فارغ. تحميل ' + SEED.length + ' شركة افتراضية الآن؟')){
+      const ins = await crmBulkInsert(crmSeedToRows(SEED));
+      if (ins.ok) await loadFromCloud();
+      else alert('فشل التحميل الافتراضي: ' + (ins.error || ins.status));
+    }
+    _seeding = false;
+    return;
+  }
+  render();
 }
-function saveData() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(companies)); } catch(e) {} }
 
-function handleLogin() {
+async function handleLogin(){
+  const email = document.getElementById('emailInput').value.trim();
   const pass = document.getElementById('passwordInput').value;
-  if (pass === 'oneplace2026' || pass === 'admin') {
-    document.getElementById('loginScreen').style.display = 'none';
-    document.getElementById('app').style.display = 'block';
-    loadData(); render();
-  } else { alert('كلمة المرور غير صحيحة'); }
+  const btn = document.getElementById('loginBtn');
+  const err = document.getElementById('loginErr');
+  err.textContent = '';
+  if (!email || !pass) { err.textContent = 'أدخل البريد وكلمة المرور'; return; }
+  btn.disabled = true; btn.textContent = 'جارٍ الدخول...';
+  const res = await sbSignIn(email, pass);
+  btn.disabled = false; btn.textContent = 'دخول';
+  if (!res.ok) { err.textContent = '❌ ' + (res.error || 'فشل الدخول'); return; }
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  await loadFromCloud();
 }
-function logout() {
+
+async function logout(){
+  await sbSignOut();
   document.getElementById('app').style.display = 'none';
   document.getElementById('loginScreen').style.display = 'flex';
   document.getElementById('passwordInput').value = '';
+  document.getElementById('emailInput').value = '';
+  companies = [];
 }
-function saveUser() { localStorage.setItem('oneplace_user', document.getElementById('userSelect').value); }
-function setTab(t) { currentTab = t; render(); }
 
-function getFiltered() {
+function saveUser(){ localStorage.setItem('oneplace_user', document.getElementById('userSelect').value); }
+function setTab(t){ currentTab = t; render(); }
+
+function getFiltered(){
   const q = (document.getElementById('searchBox').value||'').toLowerCase().trim();
   const cat = document.getElementById('catFilter').value;
   const prio = document.getElementById('prioFilter').value;
@@ -419,14 +500,13 @@ function getFiltered() {
   });
 }
 
-function render() {
+function render(){
   const list = getFiltered();
-  const cnt = {all: companies.length, not_contacted:0, contacted:0, excluded:0};
+  const cnt = {all: companies.length, not_contacted:0, in_progress:0, contacted:0, partner_added:0, excluded:0};
   companies.forEach(c => { if (cnt[c.status] !== undefined) cnt[c.status]++; });
   const catCounts = {};
   companies.forEach(c => catCounts[c.category] = (catCounts[c.category]||0)+1);
 
-  // Big banner
   document.getElementById('banner').innerHTML = `
     <div>
       <div class="lbl">إجمالي الشركات في الملف</div>
@@ -436,22 +516,36 @@ function render() {
     <div class="cats">
       <span>👁 المعروض حالياً: ${list.length}</span>
       <span>⏳ لم يتم التواصل: ${cnt.not_contacted}</span>
+      <span>🔄 قيد الانتظار: ${cnt.in_progress}</span>
       <span>✅ تم التواصل: ${cnt.contacted}</span>
+      <span>🤝 شريك مسجل: ${cnt.partner_added}</span>
     </div>
   `;
 
-  document.getElementById('verInfo').textContent = `${companies.length} جهة — v6`;
+  document.getElementById('verInfo').textContent = `${companies.length} جهة — v7 (Cloud)`;
 
-  // Tabs
   document.getElementById('tabs').innerHTML = `
     <button class="tab ${currentTab==='all'?'active':''}" onclick="setTab('all')">الكل <span>${cnt.all}</span></button>
     <button class="tab ${currentTab==='not_contacted'?'active':''}" onclick="setTab('not_contacted')">لم يتم التواصل <span>${cnt.not_contacted}</span></button>
+    <button class="tab ${currentTab==='in_progress'?'active':''}" onclick="setTab('in_progress')">قيد الانتظار <span>${cnt.in_progress}</span></button>
     <button class="tab ${currentTab==='contacted'?'active':''}" onclick="setTab('contacted')">تم التواصل <span>${cnt.contacted}</span></button>
+    <button class="tab ${currentTab==='partner_added'?'active':''}" onclick="setTab('partner_added')">شريك مسجل <span>${cnt.partner_added}</span></button>
     <button class="tab ${currentTab==='excluded'?'active':''}" onclick="setTab('excluded')">مستبعد <span>${cnt.excluded}</span></button>
   `;
 
-  // Table
-  const tbody = list.map(c => `
+  const tbody = list.map(c => {
+    let stateBtn = '';
+    if (c.status === 'not_contacted') {
+      stateBtn = `<button class="act-btn act-start" onclick="setCRMStatus('${c.id}','in_progress')">▶ بدء التواصل</button>`;
+    } else if (c.status === 'in_progress') {
+      stateBtn = `<button class="act-btn act-finish" onclick="setCRMStatus('${c.id}','contacted')">✓ تم التواصل</button>`;
+    } else if (c.status === 'contacted') {
+      stateBtn = `<button class="act-btn act-transfer" onclick="openTransferModal('${c.id}')">➕ أضف للشركاء</button>`;
+    } else if (c.status === 'partner_added') {
+      stateBtn = `<span class="act-btn" style="background:#f3f4f6;color:#6b7280;cursor:default">✓ شريك مسجل</span>`;
+    }
+
+    return `
     <tr>
       <td class="name-cell">${esc(c.name)}</td>
       <td><span class="cat-badge cat-${c.category}">${CAT_LABELS[c.category]||c.category}</span></td>
@@ -460,17 +554,18 @@ function render() {
       <td>${c.email ? `<span class="email-txt">${esc(c.email)}</span>` : '—'}</td>
       <td>${c.phone ? `<span style="font-size:12px">${esc(c.phone)}</span>` : '—'}</td>
       <td>${c.website ? `<a href="https://${esc(c.website)}" target="_blank" style="color:var(--accent);font-size:12px">${esc(c.website)}</a>` : '—'}</td>
-      <td><span class="status-badge status-${c.status}">${STATUS_LABELS[c.status]}</span></td>
+      <td><span class="status-badge status-${c.status}">${STATUS_LABELS[c.status]||c.status}</span></td>
       <td>${esc(c.assigned_to || '—')}</td>
       <td>
         <div class="actions">
           <button class="act-btn act-edit" onclick="openEditModal('${c.id}')">تعديل</button>
-          <button class="act-btn act-toggle" onclick="toggleStatus('${c.id}')">${c.status === 'contacted' ? 'إرجاع' : '✓'}</button>
+          ${stateBtn}
           <button class="act-btn act-del" onclick="deleteCompany('${c.id}')">حذف</button>
         </div>
       </td>
     </tr>
-  `).join('');
+  `}).join('');
+
   document.getElementById('tableContainer').innerHTML = `
     <table>
       <thead><tr>
@@ -506,36 +601,85 @@ function openEditModal(id) {
 
 function closeModal() { document.getElementById('modal').classList.remove('open'); }
 
-function handleSubmit(e) {
+async function handleSubmit(e) {
   e.preventDefault();
+  const fields = ['name','category','country','priority','website','email','phone','linkedin','address','contact_name','works','notes','status','assigned_to','contact_date','contact_notes'];
   const data = {};
-  ['name','category','country','priority','website','email','phone','linkedin','address','contact_name','works','notes','status','assigned_to','contact_date','contact_notes'].forEach(k => {
-    data[k] = document.getElementById('f-' + k).value.trim();
+  fields.forEach(k => {
+    const v = document.getElementById('f-' + k).value.trim();
+    data[k] = v === '' ? null : v;
   });
-  if (editingId) {
-    const idx = companies.findIndex(x => x.id === editingId);
-    companies[idx] = { ...companies[idx], ...data };
-  } else {
-    data.id = 'c-' + Date.now();
-    companies.push(data);
-  }
-  saveData(); closeModal(); render();
+
+  let res;
+  if (editingId) res = await crmUpdate(editingId, data);
+  else            res = await crmInsert(data);
+
+  if (!res.ok) { alert('فشل الحفظ: HTTP ' + res.status + '\n' + (res.error||'')); return; }
+  closeModal();
+  await loadFromCloud();
 }
 
-function toggleStatus(id) {
-  const c = companies.find(x => x.id === id);
-  if (!c) return;
-  if (c.status === 'contacted') { c.status = 'not_contacted'; c.contact_date = ''; }
-  else { c.status = 'contacted'; c.contact_date = new Date().toISOString().slice(0,10); }
-  saveData(); render();
+async function setCRMStatus(id, newStatus){
+  const patch = { status: newStatus };
+  if (newStatus === 'contacted') patch.contact_date = new Date().toISOString().slice(0,10);
+  const res = await crmUpdate(id, patch);
+  if (!res.ok) { alert('فشل التحديث: ' + (res.error||res.status)); return; }
+  await loadFromCloud();
 }
 
-function deleteCompany(id) {
+async function deleteCompany(id) {
   const c = companies.find(x => x.id === id);
   if (!c) return;
   if (!confirm(`حذف "${c.name}"؟`)) return;
-  companies = companies.filter(x => x.id !== id);
-  saveData(); render();
+  const res = await crmDelete(id);
+  if (!res.ok) { alert('فشل الحذف: ' + (res.error||res.status)); return; }
+  await loadFromCloud();
+}
+
+// ===== Transfer to Partners =====
+function openTransferModal(crmId){
+  const c = companies.find(x => x.id === crmId);
+  if (!c) return;
+  document.getElementById('t-crmId').value = crmId;
+  const map = {
+    company_name: c.name, country: c.country, contact_name: c.contact_name,
+    phone: c.phone, website: c.website, content: c.works, notes: c.notes
+  };
+  Object.entries(map).forEach(([k,v]) => {
+    const el = document.getElementById('t-' + k);
+    if (el) el.value = v || '';
+  });
+  document.getElementById('transferModal').classList.add('open');
+}
+function closeTransferModal(){
+  document.getElementById('transferModal').classList.remove('open');
+  document.getElementById('transferForm').reset();
+}
+
+async function handleTransfer(e){
+  e.preventDefault();
+  const crmId = document.getElementById('t-crmId').value;
+  const btn = document.getElementById('t-submit');
+  btn.disabled = true; btn.textContent = 'جارٍ الحفظ...';
+
+  const fields = ['company_name','country','contact_name','phone','website','employees','languages','experience','services','content','portfolio','trans_per_min','trans_per_word','dub_per_min','notes'];
+  const row = { source: 'crm_import', status: 'نشط' };
+  fields.forEach(k => {
+    const v = document.getElementById('t-' + k).value.trim();
+    if (v !== '') row[k] = v;
+  });
+
+  if (!row.company_name){ alert('اسم الشركة مطلوب'); btn.disabled=false; btn.textContent='حفظ كشريك'; return; }
+
+  const ins = await sbInsert(row);
+  btn.disabled = false; btn.textContent = 'حفظ كشريك';
+
+  if (!ins.ok) { alert('فشل الحفظ: HTTP ' + ins.status + '\n' + (ins.error||'')); return; }
+
+  await crmUpdate(crmId, { status: 'partner_added' });
+  closeTransferModal();
+  await loadFromCloud();
+  alert('✅ تمت إضافة الشريك إلى صفحة الشركاء بنجاح.');
 }
 
 function exportCSV() {
@@ -546,13 +690,21 @@ function exportCSV() {
   const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'oneplace_v6_' + new Date().toISOString().slice(0,10) + '.csv';
+  a.download = 'oneplace_crm_' + new Date().toISOString().slice(0,10) + '.csv';
   a.click();
 }
 
-// Init
-const savedUser = localStorage.getItem('oneplace_user');
-if (savedUser) document.getElementById('userSelect').value = savedUser;
+// ===== Init: auto-login if session exists =====
+(async () => {
+  const savedUser = localStorage.getItem('oneplace_user');
+  if (savedUser) { const s = document.getElementById('userSelect'); if (s) s.value = savedUser; }
+  const sess = await ensureSession();
+  if (sess && sess.user) {
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    await loadFromCloud();
+  }
+})();
 </script>
 </body>
 </html>
